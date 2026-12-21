@@ -1,0 +1,1934 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#84ddff">
+<title>Nailong Fun! Math · Pinyin · English</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+:root{--ink:#613927;--top:0px;--bottom:0px;--h:calc(100vh - var(--top) - var(--bottom))}
+@supports(padding:env(safe-area-inset-top)){:root{--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px)}}
+@supports(height:100dvh){:root{--h:calc(100dvh - var(--top) - var(--bottom))}}
+body{margin:0;-webkit-text-size-adjust:100%;background:#a6e67a;color:var(--ink);font:700 17px/1.25 "Arial Rounded MT Bold","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
+body,main,.veil{height:100vh;height:100dvh}
+button{appearance:none;position:relative;min-height:52px;min-width:0;font:inherit;color:inherit;padding:0;border:0;cursor:pointer;background:transparent;border-radius:22px;transition:transform .12s,filter .12s}
+button:active:not(:disabled){transform:translateY(3px) scale(.96);filter:brightness(.97)}
+button:disabled{cursor:default}
+button:focus-visible{outline:3px solid #296fd9;outline-offset:1px}
+button>*{pointer-events:none}
+svg{display:block;overflow:visible}
+h1,h2,p{margin:0}
+.row,.center,.tools,.hud,.coins,.foot,button{display:flex;align-items:center;justify-content:center}
+.row,.foot,.tools{gap:10px}
+.icon{height:1.5em;width:1.5em;flex:none}
+#world{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;background:linear-gradient(#76dbff,#cbf6ff 34%,#fefac3 47%,#b6ea74 47%)}
+#land{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;min-width:490px;height:100%}
+main,.veil{position:relative;margin:auto;max-width:480px;padding:calc(var(--top) + 6px) 4.6% calc(var(--bottom) + 14px);padding-inline:min(4.6vw,22px);display:flex;flex-direction:column}
+.hud{min-height:52px;gap:7px;z-index:1}
+.spacer{flex:1}
+.jelly,.coins,.mode,.answer{background:linear-gradient(var(--a,#fff),var(--b,#fff9e6));border:3px solid #fff;box-shadow:0 4px 0 var(--d,#e7cda2),0 7px 9px #73502c29,inset 0 -3px 0 #97562a0b}
+.round{border-radius:50%;width:52px;flex:none;color:#8c5530}
+.round .icon{width:29px;height:29px}
+.off{color:#9e9591}
+.off:after{content:"";position:absolute;width:34px;height:4px;background:#e96756;border:2px solid white;transform:rotate(-48deg);border-radius:8px}
+.coins{gap:4px;border-radius:32px;padding:0 16px 0 5px;min-width:89px;height:42px;--b:#fff0be;font-size:22px}
+.coins .icon{width:40px;height:40px}
+.home{display:grid;grid-template-rows:52px minmax(0,1fr) 48px max(268px,43.5%) max(50px,7.2%);row-gap:clamp(7px,1.4vh,13px)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tab{min-height:46px;border-radius:20px;font-size:16px;font-weight:1000;gap:5px;background:rgba(255,255,255,.78);border:3px solid #fff;box-shadow:0 4px 0 #d5bf96,0 5px 8px #73502c1f;color:#7a5236}
+.tab.on{background:linear-gradient(var(--a),var(--b));box-shadow:0 4px 0 var(--d),0 6px 10px #73502c2e;color:#5a331d;transform:translateY(-2px)}
+.tab .em{font-size:19px;line-height:1}
+.levels.four{grid-template-rows:repeat(4,1fr)}
+.prompt-stage{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;min-height:calc(var(--h)*.11);width:100%;white-space:normal;letter-spacing:normal}
+.prompt-pic{font-size:clamp(42px,12vw,58px);line-height:1;filter:drop-shadow(0 3px 0 rgba(130,66,40,.14))}
+.prompt-char{font-size:clamp(34px,9.6vw,48px);font-weight:1000;color:#5c341f;background:#fff5d6;border:3px solid #ffd57a;border-radius:18px;padding:4px 12px;line-height:1.15}
+.pyInit .prompt-sub{font-size:clamp(21px,5.7vw,26px)}
+.prompt-sub{font-size:clamp(24px,7vw,34px);font-weight:1000;color:#c65319;letter-spacing:.5px}
+.prompt-abc{font-size:clamp(46px,13vw,64px);font-weight:1000;color:#4e2c18;background:#fff3c7;border:3px solid #ffc94d;border-radius:22px;min-width:86px;padding:6px 18px;line-height:1.05}
+.swatch{width:clamp(62px,17vw,78px);height:clamp(62px,17vw,78px);border-radius:50%;border:5px solid #fff;box-shadow:0 5px 0 rgba(97,57,39,.18),inset 0 8px 14px rgba(255,255,255,.45)}
+.count-pic{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:190px}
+.count-pic .icon{width:32px;height:32px}
+.answer.word{font:900 clamp(20px,5.3vw,25px)/1.15 "Arial Rounded MT Bold","PingFang SC",Arial,sans-serif;padding:0 6px;word-break:keep-all}
+.tone-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.tone-card{background:#fff9e6;border:2px solid #edc78c;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:900}
+.tone-card{color:#27668b}
+.tone-card svg{width:46px;height:28px}
+.sub-stars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none}
+.sub-chip{background:#fff3cf;border:2px solid #f0d090;border-radius:14px;padding:8px 6px;font-size:14px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:2px}
+.sub-chip b{font-size:18px;color:#c65319}
+.banner{position:relative;display:flex;flex-direction:column;align-items:center;min-height:0}
+h1{width:100%;height:28%;max-height:85px;flex:none;z-index:1;pointer-events:none}
+h1 svg{width:100%;height:100%}
+.playmate{flex:1;min-height:52px;width:75%}
+.dragon{width:100%;height:100%;overflow:visible}
+main.result{padding-top:calc(var(--top) + 40px)}
+.playmate .dragon.tall{top:1%;height:99%}
+.frame.compact .cell{height:39px;min-height:0}
+.frame.compact .bead{width:27px;height:27px}
+.frame.compact .cell{border-radius:7px}
+.frame.compact{grid-template-columns:repeat(9,1fr)}
+.frame.compact .cell strong{font-size:19px}
+.playmate .dragon{position:absolute;height:100%;top:0;left:0;transform-origin:center bottom}
+.poke{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:#fffef0;border-radius:22px;border:3px solid white;padding:7px 16px;white-space:nowrap;box-shadow:0 3px #ecbb78}
+.levels{display:grid;grid-template-rows:repeat(5,1fr);gap:clamp(9px,1.55vh,16px)}
+.mode{min-height:0;--d:var(--edge);background:linear-gradient(100deg,var(--t),#fff9 95%),var(--t);border-radius:25px;justify-content:flex-start;padding:0 3% 0 2%;font-size:clamp(18px,4.95vw,23px);font-weight:1000;letter-spacing:.2px;white-space:nowrap}
+.mode .emblem{width:17%;height:100%;margin-right:3%;position:relative}
+.emblem svg{position:absolute;width:100%;height:110%;top:-6%;filter:drop-shadow(0 2px 0 #91412333)}
+.mode .go{border-radius:50%;width:1.6em;height:1.6em;background:linear-gradient(#ffffff33,transparent),var(--edge);margin-left:3%;box-shadow:0 2px 0 #89462540,inset 0 2px 0 #ffffff61}
+.go:before{content:"";width:.4em;height:.4em;border:solid white;border-width:4px 4px 0 0;border-radius:2px;transform:translateX(-10%) rotate(45deg)}
+.stars{display:flex;margin-left:auto;gap:1px}
+.stars svg{width:1.02em;height:1.02em}
+.foot{gap:4%;padding-inline:2%;margin-top:1px}
+.foot button{min-height:0;width:48%;height:100%;gap:6px;border-radius:30px;font-size:18px}
+.foot svg{width:35px;height:35px}
+.dot{position:absolute;right:5px;top:-6px;border-radius:20px;background:#f75d55;border:2px solid white;color:white;padding:2px 6px;font-size:13px}
+.orange{--a:#ffe36a;--b:#ffb42d;--d:#e88224}
+.blue{--a:#b6f5ff;--b:#73d7ff;--d:#47a9e5}
+.mint{--a:#b3ffcc;--b:#67e8ae;--d:#40bc91}
+.pink{--a:#ffcdc7;--b:#ff938e;--d:#ee6862}
+.big{width:100%;font-size:21px;gap:5px;min-height:58px}
+.panel{background:#fffbee;border:4px solid white;border-radius:32px;box-shadow:0 6px #eac798,0 12px 25px #72493530;text-align:center}
+/* 答题时让教具优先占据空间，保留上方的角色和下方的大按钮 */
+.quiz{gap:clamp(10px,2vh,20px);padding-bottom:calc(var(--bottom) + 24px)}
+.progress{flex:1;text-align:center;min-width:0}
+.track{height:15px;margin:4px 7px 0;background:#499cbb66;border:3px solid white;border-radius:14px;overflow:hidden}
+.track div{height:100%;background:#ffcb32;border-radius:14px}
+.stage{flex:1;min-height:0;container-type:size;display:flex;justify-content:center;align-items:center}
+.battle{width:100%;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.42fr);align-content:center;gap:16px 18px;position:relative}
+.army-box{background:rgba(255,253,242,.86);border:3px solid #fff;border-radius:22px;padding:10px 7px;box-shadow:0 4px 0 rgba(120,86,48,.18),0 6px 12px rgba(90,60,30,.12);display:flex;flex-direction:column;gap:9px;position:relative;min-width:0}
+.army-box.hero-box{background:linear-gradient(180deg,#eef9ff 0%,#d7f0ff 100%);border-color:#fff}
+.army-box.enemy-box{background:linear-gradient(180deg,#fff9e3 0%,#ffe8b3 100%);border-color:#fff}
+.army-head{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:clamp(13px,3.6vw,16px);font-weight:1000;line-height:1}
+.army-title{white-space:nowrap}
+.hero-box .army-title{color:#1d66b8}
+.enemy-box .army-title{color:#c65319}
+.army-num{padding:3px 6px;border-radius:999px;color:#fff;font-size:14px;font-weight:1000;min-width:28px;text-align:center}
+.hero-box .army-num{background:linear-gradient(180deg,#52b4ff,#2a84e8);box-shadow:0 2px 0 #1b5fb3}
+.enemy-box .army-num{background:linear-gradient(180deg,#ff9a3c,#e8681f);box-shadow:0 2px 0 #b3440d}
+.hero-squad{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:2px;align-items:center}
+.enemy-body{display:flex;align-items:center;gap:2px;flex:1}
+.enemy-squad{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:2px}
+.boss-wrap{width:31%;height:clamp(64px,18vw,86px)}
+.unit{min-width:0;display:block;height:clamp(28px,8vw,36px);transition:opacity .24s ease}
+.unit svg{width:100%;height:100%}
+.unit.alive{animation:unitBob 1.7s ease-in-out infinite}
+.unit.alive:nth-child(2n){animation-delay:.35s}
+.unit.alive:nth-child(3n){animation-delay:.7s}
+.unit.ko{opacity:.16;filter:grayscale(1);transform:scale(.62)}
+.unit.flyout{animation:flyOut .55s ease-out forwards}
+@keyframes unitBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes flyOut{0%{transform:scale(1) rotate(0);opacity:1}100%{transform:translateY(-34px) rotate(160deg) scale(.35);opacity:0}}
+.vs-mid{grid-column:1 / -1;grid-row:2;display:flex;justify-content:center;align-items:center;gap:6px}
+.vs-badge{position:absolute;left:calc((100% - 18px) / 2.42 + 9px);top:calc(50% - 25px);transform:translate(-50%,-50%);z-index:2;background:linear-gradient(#ff7861,#da323b);color:#fff;border:3px solid white;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font:bold italic 15px Arial;box-shadow:0 3px #ad3137}
+.vs-msg,.vs-combo{background:#fffef5;border:2px solid #fff;border-radius:20px;padding:5px 15px;font-size:16px;box-shadow:0 3px #ceab6b}
+.vs-combo{background:#fff09d;color:#9f390c;font-size:14px;padding:5px 10px}
+.army-box.hit{animation:shake .36s ease}
+.dmg-pop{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:20px;font-weight:1000;color:#ff3d47;text-shadow:0 2px 0 #fff,0 -1px 0 #fff,2px 0 0 #fff,-2px 0 0 #fff;pointer-events:none;z-index:20;animation:popUp .85s ease-out forwards;white-space:nowrap}
+.dmg-pop.crit{color:#ff8800;font-size:23px}
+@keyframes popUp{0%{opacity:1;transform:translate(-50%,6px) scale(.75)}35%{opacity:1;transform:translate(-50%,-10px) scale(1.18)}100%{opacity:0;transform:translate(-50%,-28px) scale(1)}}
+.track.tug{background:#ff9a3c;display:flex}
+.track.tug div{background:linear-gradient(90deg,#4eb5ff,#2b84e8);transition:width .35s ease}
+.problem{flex:none;padding:14px 10px 18px;display:flex;flex-direction:column;gap:8px}
+.label{color:#996540;font-size:16px}
+.formula{font:900 clamp(38px,11.7vw,54px)/1.2 Arial,sans-serif;min-height:calc(var(--h)*.116);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:.18em;letter-spacing:-1px}
+.formula i{display:inline-flex;align-items:center;justify-content:center;border-radius:15px;font-style:normal;background:#ffedaf;color:#dc6414;min-width:1.22em;border:2px dashed #ffae32}
+.formula.seq{font-size:clamp(23px,6.65vw,31px)}
+.formula i.solved{background:#d3ffe4;color:#158351;border-color:#5ad588;animation:bump .3s}
+.formula.blank,.formula.cmp{font-size:clamp(30px,8.5vw,42px)}
+.formula.cmp i{border-radius:50%}
+.tools button{width:43%;gap:5px;border-radius:30px;border-width:2px}
+.tools .icon{width:27px;height:27px}
+.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;flex:none;height:clamp(82px,14vh,128px)}
+.answer{flex-direction:column;min-height:64px;font:1000 44px/1 Arial,sans-serif;box-shadow:0 6px var(--d),0 9px 10px #70451e38,inset 0 4px #fff7;border-radius:26px}
+.answer small{font:900 17px/1.2 "Microsoft YaHei",sans-serif}
+.wrong{animation:shake .34s;filter:grayscale(1);opacity:.75}
+.right{outline:4px solid #fffab1;animation:bump .35s}
+.glow{animation:glow 1s ease-in-out infinite alternate}
+.aid{font-size:16px;line-height:1.45;padding:4px 0}
+.aid b{color:#cf5214}
+.frame{display:grid;grid-template-columns:repeat(5,1fr);max-width:288px;margin:5px auto 0;background:#ffedc4;box-shadow:0 0 0 2px #e9af5f;border-radius:13px}
+.cell{border:1px solid #edc78c;border-radius:10px;background:#fff9e6;font-size:21px;height:52px}
+.cell .icon{width:38px;height:38px}
+.bead{width:34px;height:34px;background:radial-gradient(circle at 35% 27%,white 4%,#8ceaff 11%,#29bdf1 68%,#3792df 70%);border:1px solid #419ec3;border-radius:50%}
+.extra .bead{background:radial-gradient(circle at 35% 27%,white 4%,#ffbc8c 11%,#ff824a 68%,#ef602e 70%);border-color:#dc632f}
+.gone>*{opacity:.36}
+.gone:after{content:"";position:absolute;width:42px;height:4px;background:#c54836;border-radius:6px;transform:rotate(-45deg)}
+.lit{background:#b9ffc6;box-shadow:inset 0 0 0 2px #49be81}
+.lit>*{opacity:.18}
+.cell strong{position:absolute;opacity:1;font:900 23px Arial;z-index:1;text-shadow:0 1px white}
+.outside{display:flex;justify-content:center;gap:2px;margin:7px auto 0}
+.outside .cell{width:52px;min-width:0}
+.steps{gap:5px;margin:10px 0}
+.steps span{width:16%;background:#d2f6fc;padding:10px 0;border-radius:12px;font-size:22px}
+.helping{gap:10px;padding-bottom:calc(var(--bottom) + 17px)}
+.helping .problem{padding:7px 8px 10px;gap:5px}
+.helping .formula{min-height:52px}
+.helping .answers{height:clamp(74px,10vh,96px)}
+.helping .label{display:none}
+.helping .stage{min-height:58px}
+@media(max-height:780px){
+ .helping .battle{gap:0 18px}
+ .helping .vs-msg,.helping .vs-combo{display:none}
+ .helping .vs-badge{top:50%}
+ .helping .army-box{padding:6px 7px;gap:4px}
+ .helping .hero-squad .unit,.helping .enemy-squad .unit{height:24px}
+ .helping .boss-wrap{height:58px}
+}
+@media(max-height:640px){
+ .helping .hero-squad,.helping .enemy-body{display:none}
+}
+.veil{position:fixed;top:0;left:0;right:0;bottom:0;max-width:none;z-index:100;background:#39291c80;align-items:center;justify-content:center;padding-bottom:calc(var(--bottom) + 10px)}
+.veil[hidden]{display:none}
+.sheet{width:100%;max-width:414px;max-height:100%;padding:10px 13px 18px;display:flex;flex-direction:column;gap:12px;animation:arrive .24s ease-out}
+.sheet header{display:flex;align-items:center;justify-content:space-between;flex:none}
+h2{font-size:24px;margin-left:5px}
+.close{font:900 32px Arial;color:#906248}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:11px 7px}
+.item{flex-direction:column;background:#fff;border:2px solid #f2d8af;box-shadow:0 3px #eac28c;font-size:15px;gap:3px;padding:2px 0 6px;border-radius:19px}
+.item.worn{background:#dcffeb;border-color:#52cb83;box-shadow:0 3px #39ac6b}
+.item .dragon{height:clamp(68px,10.6vh,104px)}
+.item span{font-size:14px;color:#af591d;display:flex;align-items:center;height:21px}
+.item.worn span{color:#237755}
+.item:last-child{grid-column:2}
+.stats{display:flex;background:#ffefc0;border-radius:18px;padding:12px 2px;flex:none}
+.stats div{flex:1;font-size:15px}
+.stats b{display:block;font-size:26px;color:#c65319}
+.book{overflow-y:auto;overscroll-behavior:contain;min-height:60px;flex:0 1 auto;max-height:calc(var(--h)*.38);border-radius:16px;background:#ffefd6}
+.entry{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:4px 10px;font-size:16px;border-bottom:2px solid #fff}
+.entry b{color:#227d60}
+.empty{padding:24px 0;line-height:1.8}
+.totals{display:flex;justify-content:space-around;align-items:center;font-size:14px}
+.totals .icon{width:32px;height:32px}
+.totals div{display:flex;align-items:center}
+.sheet .big{flex:none}
+.row .big{flex:1;width:auto;min-width:0}
+.result{justify-content:center;align-items:center;gap:clamp(16px,3vh,30px)}
+.result .panel{animation:arrive .32s ease-out;width:100%;padding:20px 16px 24px}
+.result .dragon{min-height:0;flex:1;max-height:330px}
+.result .stars{justify-content:center;font-size:55px;gap:7px;margin:20px auto 16px}
+.result .stars svg:nth-child(2){transform:translateY(-8px) scale(1.14)}
+.result h2{font-size:30px}
+.result .row{margin-top:20px}
+.result .big{font-size:19px}
+.result .stars svg{animation:lightUp .42s ease-out backwards}
+.result .stars svg:nth-child(2){animation-delay:.12s}
+.result .stars svg:last-child{animation-delay:.24s}
+@keyframes arrive{from{opacity:.3;transform:translateY(10px) scale(.96)}}
+@keyframes lightUp{from{opacity:0;transform:translateY(9px) scale(.65)}}
+.notice{position:fixed;left:50%;top:calc(var(--top) + 10px);z-index:180;transform:translateX(-50%);background:#63412af2;color:white;border-radius:40px;padding:12px 18px;white-space:nowrap;pointer-events:none;font-size:16px}
+.fx{position:fixed;z-index:50;pointer-events:none;width:46px;height:46px;left:0;top:0}
+.fx svg{width:100%;height:100%}
+@media(max-height:720px){
+ .home{grid-template-rows:50px minmax(0,1fr) 44px max(246px,43%) 48px;row-gap:7px}
+ .tab{min-height:42px;font-size:15px}
+ .levels{gap:9px}
+ .home{row-gap:10px}
+ .mode .emblem{height:92%}
+ .mode{border-radius:21px}
+ .helping{gap:8px}
+ .helping .formula{min-height:45px;font-size:34px}
+ .helping .formula.blank,.helping .formula.cmp{font-size:30px}
+ .helping .formula.seq{font-size:24px}
+ .helping .answers{height:70px}
+ .helping .aid{padding:5px 0 2px;line-height:1.35;font-size:15px}
+ .helping .prompt-stage{min-height:60px}
+ .helping .cell{height:44px;min-height:0}
+ .helping .frame.compact .cell{height:36px}
+ .helping .answer:not(.word){font-size:38px}
+ .helping .answer small{font-size:16px}
+ .sheet{gap:9px}
+ .quiz:not(.helping) .problem{padding-block:10px 14px}
+}
+@media(max-width:389px){.mode{font-size:18px}.mode .go{margin-left:2%}.stars{gap:0}.foot button{font-size:17px}.sheet{padding-inline:9px}}
+
+/* clay-motion 旋转轴分别设在颈部、肩部和尾部 */
+.dragon .body{transform-origin:244px 661px;animation:breathe 2.8s ease-in-out infinite}
+.dragon .tail{transform-origin:300px 623px;animation:wag 1.8s ease-in-out infinite}
+.dragon .face{transform:rotate(-13deg);transform-origin:0 0}
+.dragon .eyes{transform-origin:0 -15px;animation:blink 4.4s infinite}
+.dragon .arm{transform-origin:192px 535px;animation:wave 2.7s ease-in-out infinite}
+.dragon .twinkle{animation:shine .46s ease-in-out infinite alternate}
+.dragon.happy .body{animation:hop .61s ease-in-out infinite}
+.dragon.happy .arm{animation:wave .53s ease-in-out infinite}
+.dragon.happy .face{transform:rotate(-5deg)}
+.dragon.encourage .arm{animation:cheer .7s ease-in-out infinite}
+.dragon.encourage .face{animation:nod 1.2s ease-in-out infinite}
+.dragon.eat .face{animation:chew .2s ease-in-out infinite alternate}
+.dragon.eat .munch{transform-origin:0 15px;animation:chomp .2s ease-in-out infinite alternate}
+.dragon.eat .cheek{animation:puff .2s ease-in-out infinite alternate}
+.dragon.think .face{animation:tilt 1.6s ease-in-out infinite alternate}
+.dragon.think .eyes{animation-duration:2.5s}
+.dragon.think .wonder{animation:floatUp 1.3s ease-in-out infinite alternate}
+.item .dragon *{animation:none}
+@keyframes breathe{50%{transform:scale(.994,1.015)}}
+@keyframes wag{50%{transform:rotate(-14deg)}}
+@keyframes blink{0%,39%,44%,100%{transform:scaleY(1)}41%,42%{transform:scaleY(.04)}}
+@keyframes wave{25%,65%{transform:rotate(7deg)}44%,80%{transform:rotate(-3deg)}}
+@keyframes hop{44%{transform:translateY(-12px) rotate(2deg)}88%{transform:scale(1.03,.965)}}
+@keyframes cheer{50%{transform:translate(2px,-5px) rotate(8deg)}}
+@keyframes nod{50%{transform:translateY(4px) rotate(-6deg)}}
+@keyframes chew{from{transform:translate(4px,7px) rotate(-5deg)}to{transform:translate(4px,12px) scale(1.04,.95)}}
+@keyframes chomp{to{transform:scale(.57,.16)}}
+@keyframes puff{to{transform:scale(1.18)}}
+@keyframes shine{to{transform:scale(.58) rotate(26deg)}}
+@keyframes tilt{from{transform:rotate(-11deg)}to{transform:rotate(-21deg)}}
+@keyframes floatUp{to{transform:translateY(-7px)}}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes bump{0%{transform:scale(.87)}65%{transform:scale(1.04)}}
+@keyframes glow{to{box-shadow:0 3px #f58e2e,0 0 0 5px #ffdc5d,0 0 20px #ffb618}}
+/* 不支持 clamp 的浏览器仍保留固定的题卡与战场尺寸。 */
+@supports not (width:clamp(1px,2px,3px)){
+ .home{grid-template-rows:52px minmax(0,1fr) 46px 44% 50px;row-gap:9px}
+ .levels{gap:8px}
+ .unit{height:26px}
+ .boss-wrap{height:64px}
+ .army-head{font-size:13px}
+ .quiz{gap:10px}
+ .answers{height:82px}
+ .formula{font:900 38px/1.2 Arial,sans-serif}
+ .formula.seq{font-size:23px}
+ .formula.blank,.formula.cmp{font-size:30px}
+ .answer.word{font:900 19px/1.15 Arial,sans-serif}
+ .swatch{height:62px;width:62px}
+ .prompt-pic,.prompt-abc{font-size:44px}
+ .prompt-char{font-size:34px}
+ .prompt-sub{font-size:22px}
+ .item .dragon{height:68px}
+}
+@container (max-height:209px){
+ .battle{row-gap:10px}
+ .army-box{padding:6px 7px;gap:4px}
+ .vs-badge{top:calc(50% - 22px)}
+ .hero-squad .unit,.enemy-squad .unit{height:24px}
+ .boss-wrap{height:58px}
+}
+@container (max-height:169px){
+ .battle{row-gap:0}
+ .vs-msg,.vs-combo{display:none}
+ .vs-badge{top:50%}
+}
+@container (max-height:122px){
+ .hero-squad,.enemy-body{display:none}
+ .army-box{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .unit.flyout{opacity:.16}
+}
+</style>
+</head>
+<body>
+<div id="world" aria-hidden="true">
+<svg id="land" viewBox="0 0 490 844" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="sunny" x2="0" y2="1"><stop stop-color="#d8f780"/><stop offset="1" stop-color="#84da79"/></linearGradient>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff8a1"/><stop offset=".47" stop-color="#ffe55c"/><stop offset="1" stop-color="#ffbd35"/></linearGradient>
+  <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff9586"/><stop offset="1" stop-color="#ff435c"/></linearGradient>
+  <linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#8fe975"/><stop offset="1" stop-color="#30b680"/></linearGradient>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#91eeff"/><stop offset="1" stop-color="#39a5f9"/></linearGradient>
+  <linearGradient id="toast" x2="0" y2="1"><stop stop-color="#ffda63"/><stop offset="1" stop-color="#f18129"/></linearGradient>
+  <path id="cloud" fill="white" d="M0 0Q-23-10 0-18Q2-43 27-38C32-80 98-70 96-34Q124-44 130-16Q154-11 145 0Z"/>
+  <g id="tree" stroke-linecap="round">
+    <path stroke="#b28250" stroke-width="8" d="M0 0v-84"/>
+    <path fill="#52c488" d="M0-27C-42-24-31-61-23-69C-22-118 19-119 22-74C42-53 29-24 0-27"/>
+    <path fill="#8ae684" d="M-29-54Q-30-61-23-69C-21-118 18-118 22-74Q11-46-29-54"/>
+    <path fill="none" stroke="#cff88c" stroke-width="6" d="M-12-78q1-9 7-13"/>
+    <path fill="none" stroke="#36a687" stroke-width="4" d="M0-22v-41m0 23 13-13m-13 6-12-10"/>
+  </g>
+  <g id="flora" fill="white"><circle cy="-6" r="5"/><circle cy="6" r="5"/><circle cx="-6" r="5"/><circle cx="6" r="5"/><circle r="5" fill="#ffb426"/></g>
+  <g id="bank">
+    <path fill="#8fded3" d="M0 225Q62 176 113 238Q168 299 290 292V400H0"/>
+    <path fill="#7ad9a0" d="M0 280Q51 230 138 280Q200 326 290 325V420H0"/>
+    <use href="#tree" transform="translate(76 327) scale(.94)"/>
+    <use href="#tree" transform="translate(112 321) scale(.54)"/>
+    <path fill="#58cc89" d="M0 318Q28 255 49 304Q73 281 86 314Q122 276 149 330L0 359"/>
+    <path fill="#97e46d" d="M0 326Q49 296 88 337Q114 306 137 335T231 346L0 389"/>
+  </g>
+  <g id="gleam" fill="white"><path d="M0-12Q1 0 10 0Q1 1 0 12Q-1 1-10 0Q-1 0 0-12"/></g>
+</defs>
+<g opacity=".85">
+  <use href="#cloud" transform="translate(-22 180) scale(1.1)"/>
+  <use href="#cloud" transform="translate(368 156) scale(1.2)"/>
+  <use href="#cloud" transform="translate(104 225) scale(.57)"/>
+  <use href="#cloud" transform="translate(303 239) scale(.84)"/>
+</g>
+<use href="#bank"/><use href="#bank" transform="translate(490 0) scale(-1 1)"/>
+<path fill="url(#sunny)" d="M0 371Q240 286 490 375V844H0"/>
+<path fill="#fff2a8" d="M210 340Q240 336 280 340C398 394 118 468 490 724V844H0V796C-44 635 332 388 210 340"/>
+<path fill="#69ce70" opacity=".65" d="M0 590Q124 676 76 822Q89 774 144 856H0M490 561Q376 662 410 799Q355 785 312 854H490"/>
+<g fill="#f7ffb2"><ellipse cx="110" cy="360" rx="18" ry="4"/><ellipse cx="361" cy="350" rx="14" ry="3"/><ellipse cx="393" cy="359" rx="7" ry="3"/></g>
+<use href="#flora" x="83" y="342"/><use href="#flora" x="139" y="350"/><use href="#flora" x="378" y="337"/><use href="#flora" x="413" y="370"/>
+<use href="#flora" x="68" y="620"/><use href="#flora" x="417" y="741"/><use href="#flora" x="105" y="825"/>
+<use href="#gleam" x="128" y="68"/><use href="#gleam" x="301" y="43"/><use href="#gleam" x="357" y="191"/>
+<use href="#gleam" x="156" y="276"/><use href="#gleam" x="79" y="95"/><use href="#gleam" x="99" y="199"/>
+</svg>
+</div>
+<main id="app">
+  <div class="panel" style="margin:auto;padding:24px 18px;max-width:340px;line-height:1.7;">
+    <h2 style="margin:0 0 10px;">Nailong is getting ready...</h2>
+    <p style="font-size:15px;">Stuck in <b>Preview Mode</b>?</p>
+    <p style="font-size:15px;margin-top:8px;color:#c65319;">Tap <b>···</b> or <b>Share</b>. Open in Safari or a browser to play!</p>
+  </div>
+</main>
+<div class="veil" id="overlay" hidden></div>
+<div class="notice" role="status" hidden></div>
+<script>
+'use strict';
+
+// 手绘贴纸与控件图标，共用天空里的渐变色
+const pictures = {
+  orange:`<circle cx="32" cy="36" r="25" fill="url(#toast)"/><path fill="url(#leaf)" d="M33 13Q36-2 54 5Q49 18 33 13Z"/><path d="M31 15L27 6"/><path fill="none" stroke="white" stroke-width="5" d="M15 33Q16 26 22 23"/>`,
+  berry:`<g transform="rotate(14 32 32)">
+    <path fill="url(#red)" d="M32 60C19 58 4 34 10 22Q15 11 32 16Q49 11 54 22C60 34 45 58 32 60Z"/>
+    <path fill="url(#leaf)" stroke="#297451" d="M29 16Q26 10 29 3L35 4L34 14Q44 6 51 13L42 18Q50 19 50 24L36 22L31 30L26 21L14 23Q14 17 22 17L14 11Q23 8 29 16Z"/>
+    <path stroke="white" stroke-width="4" d="M16 32l1 4"/>
+    <path stroke="#ffe98f" stroke-width="3" d="M24 29v2m16-2v2M30 36v2m16-2v2M22 40v2m15 1v2m-7 4v2"/></g>`,
+  leg:`<path fill="#fffceb" d="M28 44L17 54C17 65 4 62 7 54C-1 50 6 40 12 45L22 34Z"/>
+    <path fill="url(#toast)" d="M15 39C16 34 23 33 25 22C29 4 45 1 55 12C66 24 57 39 43 41C31 43 31 53 25 50Z"/>
+    <path fill="#df6626" stroke="none" d="M18 39Q31 43 39 37Q56 32 57 19Q63 35 43 40Q34 42 26 49Z"/>
+    <path fill="none" stroke="#fff5ac" stroke-width="5" d="M32 21Q35 13 43 13"/>
+    <path stroke="#c96424" stroke-width="3" d="M45 27h1m3-5h1m-10 9h1"/>`,
+  scale:`<path fill="url(#toast)" d="M30 14h5v37Q46 51 47 58H17Q18 51 30 51Z"/>
+    <path d="M7 20L57 13M4 40l10-21 10 21m16-5 10-21 10 21" stroke="#775433" fill="none"/>
+    <path fill="url(#sky)" d="M2 39H26C26 54 2 54 2 39Z"/><path fill="url(#red)" d="M38 34H62C62 49 38 49 38 34Z"/>
+    <circle cx="32" cy="16" r="7" fill="url(#gold)"/><path d="M8 43l4 2m32-7 4 2" stroke="#fff"/>`,
+  puzzle:`<g transform="rotate(-16 32 32)"><path fill="#a984fc" d="M11 17H26C15-1 48-1 38 17H53V31C70 20 70 53 53 43V57H37C48 40 17 40 26 57H11V42C28 53 28 21 11 31Z"/>
+    <path fill="#d4b5ff" stroke="none" d="M13 19H29Q23 7 32 7Q41 7 35 19H51L32 36L24 41Q25 26 13 28Z"/>
+    <path stroke="#fff" d="M16 23h8m5-12 2-1" fill="none"/></g>`,
+  rainbow:`<g stroke-width="7.5" fill="none"><path d="M7 44a25 30 0 0 1 50 0" stroke="#ff625d"/><path d="M13 44a19 24 0 0 1 38 0" stroke="#ffc832"/><path d="M19 44a13 18 0 0 1 26 0" stroke="#43d69a"/><path d="M25 44a7 12 0 0 1 14 0" stroke="#549bff"/></g>
+    <path fill="white" stroke="#5194ce" d="M7 53Q-2 50 5 42Q5 33 15 38Q23 32 26 43Q34 50 25 53ZM40 54Q31 45 39 42Q41 33 49 39Q57 33 59 44Q67 50 57 54Z"/>`,
+  shirt:`<path fill="url(#sky)" d="M5 19L22 9Q32 21 42 9L59 19L53 34L45 31V55H19V31L11 34Z"/><path fill="#ffdf53" d="M32 24l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/>`,
+  book:`<rect x="11" y="8" width="43" height="49" rx="6" fill="white"/><rect x="11" y="6" width="43" height="45" rx="6" fill="url(#red)"/><path d="M21 6v44"/><path d="M30 18h15m-15 9h9" stroke="white" stroke-width="4"/>`,
+  cake:`<path fill="#ffd588" d="M7 29L51 16Q59 20 59 30V51H7Z"/><path stroke="#ff7787" stroke-width="6" d="M10 42h45"/><path fill="white" d="M7 29L49 11Q58 14 59 25V35Q51 41 44 34Q37 41 28 34Q16 40 7 35Z"/><circle fill="url(#red)" cx="40" cy="16" r="10"/>`,
+  bulb:`<path fill="url(#gold)" d="M23 46C22 36 12 36 12 23C12-2 52-2 52 23C52 36 42 36 41 46Z"/><path d="M25 52H39M29 58H35" stroke-width="5"/><path d="M20 21q0-6 7-8" stroke="white" fill="none" stroke-width="4"/>`,
+  sound:`<path fill="currentColor" stroke="currentColor" d="M6 23H17L32 10V54L17 41H6Z"/><path d="M41 21Q52 32 41 43M49 12Q66 32 49 52" fill="none" stroke="currentColor" stroke-width="5"/>`,
+  voice:`<path stroke="currentColor" stroke-width="5" fill="none" d="M15 29a17 17 0 0 0 34 0M32 47v10m-10 0h20"/><rect x="23" y="6" width="18" height="31" rx="9" fill="currentColor" stroke="currentColor"/>`,
+  back:`<path d="M39 12L18 32L39 52" stroke="currentColor" fill="none" stroke-width="9"/>`,
+  star:`<path fill="url(#gold)" stroke="#e88618" d="M26 10Q32-2 38 10L44 21L57 23Q66 25 59 33L49 43L51 55Q52 65 41 59L32 54L21 60Q11 64 13 54L15 43L5 33Q-2 24 9 23L21 21Z"/><path stroke="#fff" stroke-width="5" d="M31 15l-4 8"/>`
+};
+function icon(id,cls='icon'){
+  return `<svg class="${cls}" aria-hidden="true" viewBox="0 0 64 64" stroke="#824228" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">${pictures[id]}</svg>`;
+}
+function stars(n){
+  return `<span class="stars" role="img" aria-label="${n} ${n===1?'star':'stars'}">${[1,2,3].map(i=>i<=n?icon('star'):`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5L42 21L60 25L47 40L49 59L32 51L15 59L17 40L4 25L22 21Z" stroke="#92643d" stroke-opacity=".42" stroke-width="5" stroke-linejoin="round" fill="#fff" fill-opacity=".72"/></svg>`).join('')}</span>`;
+}
+
+
+// clay-svg  全部角色共用一份渐变和光影，衣橱的多个预览不会重复定义标识符。
+function clayMaterials(){
+  function stops(colors){
+    return colors.split(' ').map(entry=>{
+      const [offset,color,opacity=1]=entry.split(':');
+      return `<stop offset="${offset}%" stop-color="#${color}" stop-opacity="${opacity}"/>`;
+    }).join('');
+  }
+  const radial=(id,cx,cy,r,colors)=>`<radialGradient id="nl-${id}" cx="${cx}%" cy="${cy}%" r="${r}%">${stops(colors)}</radialGradient>`;
+  const linear=(id,colors,x=0)=>`<linearGradient id="nl-${id}" x2="${x}%" y2="100%">${stops(colors)}</linearGradient>`;
+  return [
+    radial('skin',28,25,81,'0:FFF294 29:FFE96E 61:FFD446 81:FFC933 95:F5A420 100:F09B1F'),
+    radial('body',24,42,75,'0:FFF089 31:FFE467 64:FFCD39 85:FAB025 100:E78713'),
+    radial('arm',24,23,83,'0:FFF187 36:FFDE53 68:FFC933 91:F4A11D 100:E78716'),
+    radial('foot',34,64,66,'0:FFE356 48:FFC633 88:F09B1F 100:DB740D'),
+    radial('cream',35,27,82,'0:FFFDF0 29:FFF8E2 71:FCE6B8 100:F8CD92'),
+    radial('light',50,50,50,'0:FFFCDB 55:FFF6B3:0.48 100:FFF2A0:0'),
+    radial('shadow',50,50,50,'0:AA4304:0.9 50:C15502:0.47 100:D97603:0'),
+    radial('blush',50,50,50,'0:FF907F:0.95 43:FF9D8B:0.75 100:FFAE78:0'),
+    radial('pad',36,26,76,'0:FFD6BC 62:FFB498 100:FF967B'),
+    radial('claw',28,22,80,'0:B8764E 33:965135 76:6B3A1E 100:532411'),
+    linear('socket','0:B8620B 40:F2AA24 90:FFF29A'),
+    radial('white',45,58,62,'0:FFFFFF 68:FFF 90:E9F0E8 100:C6CFAC'),
+    linear('iris','0:075736 26:168538 46:28A745 82:4ADE6B 100:8DF47C'),
+    radial('pupil',47,75,82,'0:132322 50:081414 82:050809 100:18352A'),
+    linear('shine','0:FFFFFF:0.56 100:FFFFFF:0'),
+    linear('lip','0:A7551C 38:CB6625 94:FFE070'),
+    radial('mouth',52,108,107,'0:AB3D37 51:722124 85:450F17 100:310911'),
+    radial('tongue',46,44,63,'0:FFADA2 62:FF7E82 100:D84B66'),
+    radial('ruby',35,21,79,'0:FFACA4 25:FF6869 62:F4334C 100:AF142D'),
+    linear('metal','0:F39610 20:FFDB37 35:FFF39A 54:FFD736 85:F79D0F 100:C75C05',24),
+    linear('blue','0:80E6FF 21:3FB9FE 61:1D7FE4 100:2547A3',22),
+    linear('rim','0:699BD2 31:183A67 68:1D477B 100:57A8E4'),
+    radial('leaf',20,23,79,'0:BBF787 55:69CF56 100:198843'),
+    radial('hat',36,25,80,'0:FFFFFF 54:FFFFFC 85:E3EAF3 100:BECCDF'),
+    '<clipPath id="nl-eye"><path d="M-16-18H16V11Q0 7-16 11Z"/></clipPath>',
+    '<clipPath id="nl-smile"><path d="M-16-18H16V9Q0 0-16 9Z"/></clipPath>',
+    '<filter id="nl-blur" x="-40%" y="-100%" width="180%" height="300%"><feGaussianBlur stdDeviation="1.8"/></filter>'
+  ].join('');
+}
+(function injectClayMaterials(){
+  try{
+    var defs=document.querySelector('#land defs');
+    var wrap=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    wrap.innerHTML=clayMaterials();
+    while(wrap.firstChild)defs.appendChild(wrap.firstChild);
+  }catch(e){
+    try{document.querySelector('#land defs').insertAdjacentHTML('beforeend',clayMaterials());}catch(err){}
+  }
+})();
+
+const glow=(x,y,rx,ry,paint='light',opacity=1)=>
+  `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#nl-${paint})" opacity="${opacity}"/>`;
+function jewel(x,y,r,color){
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#nl-${color})"/><circle cx="${x-r*.27}" cy="${y-r*.32}" r="${r*.23}" fill="white" opacity=".86"/>`;
+}
+// 头饰以面部中心为原点，领结和胸章按躯干定位。
+const clothes = [
+  ['none','Classic',0,''],
+  ['crown','Crown',10,`
+    ${glow(0,-44,37,9,'shadow',.68)}
+    <path fill="url(#nl-metal)" d="M-28-73L-13-61L0-81L13-61L28-73L23-46Q0-51-23-46Z"/>
+    <path fill="#FFF9AD" d="M-26-70L-13-61L0-79L13-61L25-70L13-57L0-74L-13-57Z"/>
+    <path fill="url(#nl-metal)" d="M-25-52Q0-58 25-52L24-45Q0-49-24-45Z"/>
+    ${jewel(0,-62,6,'ruby')+jewel(-16,-56,3,'blue')+jewel(16,-56,3,'blue')}
+    ${jewel(-28,-73,4,'metal')+jewel(0,-81,4.4,'metal')+jewel(28,-73,4,'metal')}`],
+  ['glasses','Glasses',15,`
+    <g transform="translate(-1 -15)">
+      ${glow(-29,19,25,6,'shadow',.39)+glow(29,19,25,6,'shadow',.39)}
+      <g stroke="url(#nl-rim)" stroke-width="4" fill="none">
+        <circle cx="-29" r="20.5"/><circle cx="29" r="20.5"/>
+        <path d="M-8.5 0Q0-5 8.5 0M-49 1L-60-4M49 1L57-4"/>
+      </g>
+      <path stroke="white" stroke-width="2.4" fill="none" opacity=".85" d="M-45-4Q-43-11-37-14M13-4Q15-11 21-14"/>
+    </g>`],
+  ['bowtie','Bow',18,`
+    <g transform="translate(244 533) rotate(-6)">
+      ${glow(0,7,34,14,'shadow',.75)}
+      <path fill="url(#nl-ruby)" d="M0-3C-13-13-28-21-27-1S-19 16 0 4C20 17 27 17 27-1S16-15 0-3"/>
+      <path d="M-19-4Q-8-3-4 2L-19 5L-10 1ZM20-4Q9-3 4 2L19 5L10 1Z" fill="#9D092F" opacity=".55"/>
+      <rect x="-7" y="-8" width="14" height="16" rx="6" fill="url(#nl-ruby)"/>
+    </g>`],
+  ['strawberry','Berry',25,`
+    ${glow(0,-37,49,12,'shadow',.65)}
+    <path fill="url(#nl-ruby)" d="M-47-36C-49-88 47-92 46-36Q0-48-47-36"/>
+    ${[-34,-22,-11,0,12,23,34].map((x,i)=>`<ellipse cx="${x}" cy="${i%2?-58:-49}" rx="2.2" ry="3.4" fill="#FFEC9C"/>`).join('')}
+    <path fill="url(#nl-leaf)" d="M-5-74Q-16-86-31-72L-14-70L-23-61Q-6-62 0-69Q8-59 23-62L15-71L32-73Q22-84 5-74L10-84Q5-89 1-86Z"/>
+    <path fill="url(#nl-ruby)" d="M-45-43Q0-52 45-43Q53-34 44-34Q0-42-45-34Q-53-34-45-43"/>
+    ${glow(-27,-57,10,7,'light',.54)}`],
+  ['chef','Chef',32,`
+    ${glow(0,-39,40,9,'shadow',.63)}
+    <path fill="#8B9DB7" opacity=".5" filter="url(#nl-blur)" d="M-31-50C-60-59-46-90-25-82C-16-103 18-103 26-82C46-90 60-59 31-50Z"/>
+    <path fill="url(#nl-hat)" d="M-31-51C-60-59-46-90-25-82C-16-103 18-103 26-82C46-90 60-59 31-51L30-43H-30Z"/>
+    <path d="M-18-54L-22-68M1-54V-72M18-54L21-68" stroke="#BFCADA" stroke-width="3" opacity=".6" filter="url(#nl-blur)"/>
+    <path fill="url(#nl-hat)" d="M-34-56Q0-62 34-56L32-40Q0-46-32-40Z"/>`],
+  ['hero','Hero',40,`
+    <path fill="url(#nl-blue)" fill-rule="evenodd" d="M-60-32Q-29-39-1-29Q28-39 57-32L51-12Q44 12 17 2L-1-5L-19 2Q-49 11-55-12Z
+      M-48-15a18 15 0 1 0 36 0a18 15 0 1 0-36 0M10-15a18 15 0 1 0 36 0a18 15 0 1 0-36 0"/>
+    <path fill="none" stroke="#86EEFF" stroke-width="1.5" d="M-56-31Q-29-37-1-27Q27-37 54-31"/>`]
+];
+
+
+function sparkle(x,y,s,delay=0){
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <g class="twinkle" style="animation-delay:${delay}s">
+      <path fill="url(#nl-metal)" d="M0-16Q3-3 14 0Q3 3 0 16Q-3 3-14 0Q-3-3 0-16Z"/>
+      <path fill="#FFFFDD" d="M0-10Q2-1 8 0Q1 1 0 10Q-1 1-8 0Q-2-1 0-10Z"/>
+    </g></g>`;
+}
+function clayEye(side,mood){
+  const x=side*29-1,think=mood==='think',cheer=mood==='encourage';
+  if(mood==='happy'||mood==='eat'){
+    return `<g transform="translate(${x} -13)">
+      <path fill="none" stroke="#55261C" stroke-width="4.6" d="${mood==='eat'?'M-11-2Q0 7 11-2':'M-11 2Q0-13 11 2'}"/>
+      ${mood==='happy'?sparkle(side*14,-9,.44,-.2):''}</g>`;
+  }
+  const dx=think?3.6:-side*2.65;
+  return `<g transform="translate(${x} -15) rotate(${side*11})">
+    ${glow(0,-4,21,18,'shadow',.54)}
+    <g clip-path="url(#nl-${cheer?'smile':'eye'})">
+    <path fill="url(#nl-socket)" d="M-14 6C-18-21 18-21 14 6L12 10H-12Z"/>
+    <path fill="url(#nl-white)" d="M-13 8C-20-17 19-20 13 8Q9 14 0 13Q-12 15-13 8Z"/>
+    <g transform="translate(${dx} ${think?-2:1})">
+      <ellipse rx="11" ry="11.6" fill="url(#nl-iris)"/>
+      <ellipse cy="-1" rx="8.5" ry="9" fill="url(#nl-pupil)"/>
+      <ellipse cy="-5" rx="7.7" ry="4.8" fill="url(#nl-shine)" opacity=".5"/>
+      <circle cx="3.6" cy="-5" r="2.8" fill="white"/><circle cx="-4.2" cy="3" r="1.15" fill="white"/>
+    </g>
+    </g>
+  </g>`;
+}
+function clayMouth(mood){
+  if(mood==='think')return `<ellipse cy="14" rx="7" ry="6.5" fill="url(#nl-lip)"/><ellipse cy="14" rx="5" ry="5" fill="url(#nl-mouth)"/>`;
+  if(mood==='encourage')return `<path d="M-16 10Q0 24 16 10" stroke="#783820" stroke-width="3.3" fill="none"/>`;
+  if(mood==='eat')return `<g class="munch"><ellipse cy="15" rx="15" ry="11" fill="url(#nl-mouth)"/><ellipse cy="21" rx="9" ry="4" fill="url(#nl-tongue)"/></g>`;
+  return `<g transform="translate(-1 0) scale(${mood==='happy'?'1.06 1.19':'1 1'})">
+    ${glow(0,25,24,8,'light',.67)}
+    <path fill="url(#nl-lip)" d="M-26 7Q-1 3 26 7C22 34-21 35-26 7"/>
+    <path fill="url(#nl-mouth)" d="M-25 7.5Q1 5 25 7.5C19 33-19 33-25 7.5"/>
+    <path fill="url(#nl-tongue)" d="M-15 21C-12 16 11 15 15 21Q0 32-15 21"/>
+    <path fill="#FFF9E8" d="M-20 7.2Q0 5 20 7.2L18 8.5Q1 7-18 8.5Z"/>
+  </g>`;
+}
+function clayHead(mood,acc,piece){
+  const happy=mood==='happy',eat=mood==='eat';
+  const cheeks=[-1,1].map(sign=>`<g transform="translate(${41*sign} 9)">
+    <g class="cheek">
+      ${eat?'<ellipse cy="6" rx="21" ry="18" fill="url(#nl-arm)" opacity=".66"/>':''}
+      ${glow(0,2,19,13,'blush',happy||eat ? .99 : .54)}
+    </g>
+  </g>`).join('');
+  return `<g transform="translate(233 465)">
+    <g class="face">
+      <path fill="url(#nl-skin)" d="M-62 3C-60-34-41-56 0-56C38-56 59-34 59 4C62 41 48 56 0 57C-46 58-67 41-62 3"/>
+      ${glow(-28,-29,25,18,'light',.28)}
+      ${glow(44,10,16,35,'shadow',.13)}
+      ${glow(0,25,57,32,'shadow',.15)}
+      ${glow(-6,1,40,15,'light',.78)}
+      ${cheeks}
+      ${acc==='hero'?piece:''}
+      <g class="eyes">${clayEye(-1,mood)}${clayEye(1,mood)}</g>
+      ${clayMouth(mood)}
+      ${!['hero','bowtie'].includes(acc)?piece:''}
+      ${eat?sparkle(-24,22,.7)+sparkle(24,12,.48,-.18):''}
+    </g>
+  </g>`;
+}
+// 爪尖从掌心背后露出，抬手时随手腕一起摆动。
+function wavingArm(fist){
+  return `<g class="arm">
+    <g transform="translate(149 490) rotate(-19)">
+      ${[-62,-20,20,62].map(angle=>`<path transform="rotate(${angle})" fill="url(#nl-claw)" d="M-4-13C-5-25 5-25 4-13L0-10Z"/>`).join('')}
+    </g>
+    <path fill="url(#nl-arm)" d="M193 555C171 540 146 535 133 498C123 471 161 461 166 487Q169 512 202 522L205 541Z"/>
+    ${glow(163,508,20,24,'shadow',.22)}
+    <g transform="translate(149 490) rotate(-19)">
+      <ellipse cy="1" rx="${fist?9:10.6}" ry="${fist?7:9.6}" fill="url(#nl-pad)"/>
+      ${glow(-3,-2,7,5,'light',.32)}
+      ${fist?'<ellipse cx="9" cy="5" rx="6" ry="8" fill="url(#nl-arm)"/>':''}
+    </g>
+  </g>`;
+}
+function feet(){
+  return [202,284].map(x=>`<g transform="translate(${x} 650)">
+    ${glow(-5,-3,21,17,'light',.32)}
+    ${[-14,0,14].map(dx=>`<path transform="translate(${dx} 0) scale(${dx===0?1:.85} 1)" fill="url(#nl-claw)" d="M-6.6 9C-7 0 6-1 6.6 9Q6.5 12 0 11Q-6 12-6.6 9"/>`).join('')}
+  </g>`).join('');
+}
+function clayBody(mood,acc,piece){
+  const up=mood==='happy',fist=mood==='encourage';
+  return `<g class="body">
+    <g class="tail"><path fill="url(#nl-foot)" d="M282 615Q305 627 317 617C330 607 336 637 296 640Z"/></g>
+    ${wavingArm(fist)}
+    ${up?`<g transform="translate(484 0) scale(-1 1)">${wavingArm(false)}</g>`:`
+      <g transform="translate(321 575)">
+        ${[-26,2,32].map(d=>`<path transform="rotate(${d})" d="M-4 2C-6 21 6 18 4 2Z" fill="url(#nl-claw)"/>`).join('')}
+      </g>
+      <path fill="url(#nl-arm)" d="M286 511C314 526 334 546 332 572C331 587 311 586 309 570Q304 552 293 548Z"/>
+      ${glow(305,555,8,25,'shadow',.92)}
+    `}
+    <path fill="url(#nl-body)" d="M194 490Q200 507 186 523C174 534 186 539 184 555C175 600 185 625 181 654Q179 662 202 661Q225 662 224 654Q224 639 232 641Q244 644 254 641Q263 639 262 654Q261 662 284 661Q308 662 305 654C302 636 318 609 305 551Q311 531 296 518Q288 511 289 481Z"/>
+    ${glow(236,518,59,25,'shadow',.98)}
+    ${glow(247,632,58,16,'shadow',.42)}
+    ${feet()}
+    ${glow(190,536,17,25,'light',.32)}
+    ${glow(298,544,15,24,'shadow',.25)}
+    <ellipse cx="246" cy="581" rx="44" ry="44" fill="url(#nl-cream)"/>
+    ${glow(226,564,24,26,'light',.43)}
+    ${clayHead(mood,acc,piece)}
+    ${acc==='bowtie'?piece:''}
+    ${acc==='hero'?`<g transform="translate(245 549)">
+      ${glow(0,4,24,23,'shadow',.8)}
+      <circle r="18" fill="url(#nl-blue)"/>
+      <path fill="url(#nl-metal)" d="M0-15L5-5L16-4L8 4L10 15L0 10L-10 15L-8 4L-16-4L-5-5Z"/>
+    </g>`:''}
+  </g>`;
+}
+function dragon(mood='idle',acc=save.equippedAcc){
+  const found=clothes.find(c=>c[0]===acc);
+  const piece=found?found[3]:'';
+  const tall=['crown','chef','strawberry'].includes(acc);
+  const size=(tall?305:272)+(mood==='happy'?12:0);
+  return `<svg class="dragon ${mood} ${tall?'tall':''}" viewBox="${230-size/2} ${668-size} ${size} ${size}" role="img" aria-label="Nailong" stroke-linecap="round">
+    <ellipse cx="244" cy="660" rx="81" ry="7" fill="#894814" opacity=".24" filter="url(#nl-blur)"/>
+    ${clayBody(mood,acc,piece)}
+    ${mood==='happy'?sparkle(130,438,1.28)+sparkle(313,417,1.1,-.25)+sparkle(339,451,.7):''}
+    ${mood==='think'?`<g class="wonder">
+      <circle cx="299" cy="470" r="4" fill="white"/>
+      <circle cx="308" cy="459" r="6" fill="white"/>
+      <circle cx="325" cy="433" r="23" fill="url(#nl-hat)"/>
+      <text x="325" y="445" text-anchor="middle" font-size="35" fill="#328CD7">?</text>
+    </g>`:''}
+  </svg>`;
+}
+
+const subjects=[
+  ['math','Math','🔢','#ffe36a','#ffb42d','#e88224'],
+  ['pinyin','Pinyin','🐼','#b3ffcc','#67e8ae','#40bc91'],
+  ['english','English','🍎','#b6f5ff','#73d7ff','#47a9e5']
+];
+const modes={
+  // Math（5 关）
+  add10:['+ or − to 10','berry','#ffd8de','#fc7184','math'],
+  add20:['+ or − to 20','leg','#ffe4a3','#ff9d3e','math'],
+  compare:['Compare','scale','#baf4d7','#3cc694','math'],
+  puzzle:['Find the Gap','puzzle','#e4d6ff','#a081ec','math'],
+  mix:['Math Mix','rainbow','#bdeaff','#49abf4','math'],
+  // Pinyin（4 关）
+  pyTone:['Tones (ā á ǎ à)','orange','#ffd8de','#fc7184','pinyin'],
+  pyInit:['First Sound','puzzle','#ffe4a3','#ff9d3e','pinyin'],
+  pyRead:['Read Pinyin','book','#baf4d7','#3cc694','pinyin'],
+  pyMix:['Pinyin Mix','rainbow','#bdeaff','#49abf4','pinyin'],
+  // English（4 关）
+  enAbc:['ABC Match','book','#ffd8de','#fc7184','english'],
+  enWord:['Words','berry','#ffe4a3','#ff9d3e','english'],
+  enColNum:['Colors & 1–10','cake','#e4d6ff','#a081ec','english'],
+  enMix:['English Mix','rainbow','#bdeaff','#49abf4','english']
+};
+const $=s=>document.querySelector(s);
+const app=$('#app'), overlay=$('#overlay');
+const range=n=>Array.from({length:n},(_,i)=>i);
+const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=list=>list[rand(0,list.length-1)];
+function shuffle(list){
+  const copy=list.slice();
+  for(let i=copy.length-1;i>0;i--){
+    const j=rand(0,i);
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+// 数学题库：每关 12 题匹配 12 只奶龙军团，保证不重复
+const plans={
+  add10:['add','sub','add','sub','sub','add','add','sub','add','sub','add','sub'],
+  add20:['carry','borrow','carry','carry','borrow','borrow','carry','borrow','carry','borrow','carry','borrow'],
+  compare:['pair','pair','pair','plusCmp','minusCmp','plusCmp','minusCmp','plusCmp','minusCmp','plusCmp','minusCmp','plusCmp'],
+  puzzle:['fillAdd','fillSub','seq','seq','fillAdd','seq','fillSub','seq','fillAdd','seq','fillSub','seq'],
+  mix:['add','sub','pair','fillAdd','seq','carry','borrow','plusCmp','minusCmp','fillSub','carry','boss']
+};
+const val=(a,op,b)=>op==='+'?a+b:a-b;
+function question(type,a,op,b,c){
+  let left=op?`${a} ${op} ${b}`:`${a}`;
+  let answer=op?val(a,op,b):a, display=`${left} = ?`, seq;
+  if(type==='cmp'){
+    answer=answer===c?'=':answer>c?'>':'<';
+    display=`${left} ○ ${c}`;
+  }else if(type==='blank'){
+    c=answer;
+    answer=b;
+    display=`${a} ${op} ( ? ) = ${c}`;
+  }else if(type==='seq'){
+    seq=range(4).map(i=>a+i*b);
+    answer=a+4*b;
+    display=seq.join(', ')+', ( ? )';
+  }
+  return {subject:'math',type,a,op,b,c,seq,left,display,answer};
+}
+function makePool(){
+  const p={add:[],sub:[],carry:[],borrow:[],pair:[],plusCmp:[],minusCmp:[],fillAdd:[],fillSub:[],seq:[],boss:[]};
+  for(let a=0;a<=20;a++){
+    for(let b=0;b<=20;b++){
+      p.pair.push(question('cmp',a,'',0,b));
+      if(a>=1&&a+b<=10&&b) p.add.push(question('small',a,'+',b));
+      if(a>=2&&a<=10&&b<=a&&b) p.sub.push(question('small',a,'-',b));
+      if(a<10&&b<10&&a+b>10) p.carry.push(question('ten',a,'+',b));
+      if(a>10&&a<19&&b<=9&&b>a-10) p.borrow.push(question('ten',a,'-',b));
+    }
+  }
+  for(const q of [...p.add,...p.sub,...p.carry,...p.borrow]){
+    const {a,op,b,answer}=q;
+    if(a<=10&&answer<=10) p[op==='+'?'fillAdd':'fillSub'].push(question('blank',a,op,b));
+    if(q.type==='ten') p.boss.push(question('blank',a,op,b));
+    for(let c=Math.max(0,answer-2);c<=Math.min(20,answer+2);c++)
+      p[op==='+'?'plusCmp':'minusCmp'].push(question('cmp',a,op,b,c));
+  }
+  for(const step of [1,2,3,-1,-2,5]){
+    for(let a=0;a<=20;a++){
+      if(a+4*step>=0&&a+4*step<=20) p.seq.push(question('seq',a,'',step));
+    }
+  }
+  return p;
+}
+const pool=makePool();
+
+// 拼音一年级高频词库：[汉字, 图标, 声母(整体认读留空), 带调韵母, 声调1-4, 正确拼音, 无调拼音, 四声列表]
+const PINYIN_BANK=[
+  ['妈','👩','m','ā',1,'mā','ma',['mā','má','mǎ','mà']],
+  ['爸','👨','b','à',4,'bà','ba',['bā','bá','bǎ','bà']],
+  ['马','🐴','m','ǎ',3,'mǎ','ma',['mā','má','mǎ','mà']],
+  ['鱼','🐟','','',2,'yú','yu',['yū','yú','yǔ','yù']],
+  ['鸟','🐦','n','iǎo',3,'niǎo','niao',['niāo','niáo','niǎo','niào']],
+  ['猫','🐱','m','āo',1,'māo','mao',['māo','máo','mǎo','mào']],
+  ['狗','🐶','g','ǒu',3,'gǒu','gou',['gōu','góu','gǒu','gòu']],
+  ['鸭','🦆','y','ā',1,'yā','ya',['yā','yá','yǎ','yà']],
+  ['猪','🐷','zh','ū',1,'zhū','zhu',['zhū','zhú','zhǔ','zhù']],
+  ['牛','🐮','n','iú',2,'niú','niu',['niū','niú','niǔ','niù']],
+  ['羊','🐑','y','áng',2,'yáng','yang',['yāng','yáng','yǎng','yàng']],
+  ['兔','🐰','t','ù',4,'tù','tu',['tū','tú','tǔ','tù']],
+  ['花','🌸','h','uā',1,'huā','hua',['huā','huá','huǎ','huà']],
+  ['树','🌳','sh','ù',4,'shù','shu',['shū','shú','shǔ','shù']],
+  ['日','☀️','','',4,'rì','ri',['rī','rí','rǐ','rì']],
+  ['月','🌙','','',4,'yuè','yue',['yuē','yué','yuě','yuè']],
+  ['星','⭐','x','īng',1,'xīng','xing',['xīng','xíng','xǐng','xìng']],
+  ['云','☁️','','',2,'yún','yun',['yūn','yún','yǔn','yùn']],
+  ['雨','🌧️','','',3,'yǔ','yu',['yū','yú','yǔ','yù']],
+  ['火','🔥','h','uǒ',3,'huǒ','huo',['huō','huó','huǒ','huò']],
+  ['水','💧','sh','uǐ',3,'shuǐ','shui',['shuī','shuí','shuǐ','shuì']],
+  ['山','⛰️','sh','ān',1,'shān','shan',['shān','shán','shǎn','shàn']],
+  ['书','📖','sh','ū',1,'shū','shu',['shū','shú','shǔ','shù']],
+  ['笔','✏️','b','ǐ',3,'bǐ','bi',['bī','bí','bǐ','bì']],
+  ['车','🚗','ch','ē',1,'chē','che',['chē','ché','chě','chè']],
+  ['船','⛵','ch','uán',2,'chuán','chuan',['chuān','chuán','chuǎn','chuàn']],
+  ['球','⚽','q','iú',2,'qiú','qiu',['qiū','qiú','qiǔ','qiù']],
+  ['帽','🧢','m','ào',4,'mào','mao',['māo','máo','mǎo','mào']],
+  ['杯','🥤','b','ēi',1,'bēi','bei',['bēi','béi','běi','bèi']],
+  ['梨','🍐','l','í',2,'lí','li',['lī','lí','lǐ','lì']],
+  ['桃','🍑','t','áo',2,'táo','tao',['tāo','táo','tǎo','tào']],
+  ['米','🍚','m','ǐ',3,'mǐ','mi',['mī','mí','mǐ','mì']],
+  ['蛋','🥚','d','àn',4,'dàn','dan',['dān','dán','dǎn','dàn']],
+  ['奶','🥛','n','ǎi',3,'nǎi','nai',['nāi','nái','nǎi','nài']],
+  ['虎','🐯','h','ǔ',3,'hǔ','hu',['hū','hú','hǔ','hù']],
+  ['鹿','🦌','l','ù',4,'lù','lu',['lū','lú','lǔ','lù']],
+  ['鸡','🐔','j','ī',1,'jī','ji',['jī','jí','jǐ','jì']],
+  ['瓜','🍉','g','uā',1,'guā','gua',['guā','guá','guǎ','guà']],
+  ['草','🌿','c','ǎo',3,'cǎo','cao',['cāo','cáo','cǎo','cào']],
+  ['伞','☂️','s','ǎn',3,'sǎn','san',['sān','sán','sǎn','sàn']],
+  ['足','🦶','z','ú',2,'zú','zu',['zū','zú','zǔ','zù']],
+  ['拍','👏','p','āi',1,'pāi','pai',['pāi','pái','pǎi','pài']],
+  ['风','💨','f','ēng',1,'fēng','feng',['fēng','féng','fěng','fèng']],
+  ['哭','😭','k','ū',1,'kū','ku',['kū','kú','kǔ','kù']]
+];
+const PY_CONFUSE={
+  b:['d','p','m'],p:['q','b','d'],m:['n','b','f'],f:['t','h','p'],
+  d:['b','t','q'],t:['f','d','l'],n:['l','m','h'],l:['n','t','r'],
+  g:['k','h','d'],k:['g','h','t'],h:['f','k','g'],j:['q','x','g'],
+  q:['p','j','x'],x:['j','q','s'],zh:['z','ch','sh'],ch:['c','zh','sh'],
+  sh:['s','ch','zh'],z:['zh','c','s'],c:['ch','z','s'],s:['sh','c','z'],
+  y:['w','l','j']
+};
+function makePyTone(entry){
+  const [hanzi,emoji,,,,py,base,tones]=entry;
+  const wrong=shuffle(tones.filter(t=>t!==py)).slice(0,2);
+  return {
+    subject:'pinyin',type:'pyTone',hanzi,emoji,base,
+    display:`${emoji} ${hanzi} (${base})`,answer:py,options:shuffle([py,...wrong])
+  };
+}
+// 三拼音节在提示中标出介母。整体认读音节不进入声母题。
+function finalParts(fin){
+  return ['iǎo','uā','uǒ','uán'].includes(fin)?fin[0]+' + '+fin.slice(1):fin;
+}
+function makePyInit(entry){
+  const [hanzi,emoji,init,fin]=entry;
+  if(!init||!fin)return;
+  const poolC=PY_CONFUSE[init];
+  const wrong=shuffle(poolC.filter(x=>x!==init)).slice(0,2);
+  return {
+    subject:'pinyin',type:'pyInit',hanzi,emoji,init,fin,
+    display:`${emoji} ${hanzi} ( ? ) + ${finalParts(fin)}`,answer:init,options:shuffle([init,...wrong])
+  };
+}
+function makePyRead(entry){
+  const [hanzi,emoji,init,,,py,base]=entry;
+  // 只从真实词条中取干扰项，避免把不相拼的声韵母硬凑成音节。
+  const other=shuffle(PINYIN_BANK.filter(e=>e[6]!==base));
+  const similar=other.find(e=>init&&e[2]===init)||other[0];
+  const wrong=[similar[5],other.find(e=>e[6]!==similar[6])[5]];
+  return {
+    subject:'pinyin',type:'pyRead',hanzi,emoji,init,
+    display:`${emoji} ${hanzi} = ?`,answer:py,options:shuffle([py,...wrong])
+  };
+}
+
+// 英语一年级启蒙词库（40 词 + 26 字母 + 10 颜色 + 1-10 数字）
+const EN_WORDS=[
+  ['cat','🐱','animal'],['dog','🐶','animal'],['duck','🦆','animal'],['fish','🐟','animal'],
+  ['bird','🐦','animal'],['pig','🐷','animal'],['bear','🐻','animal'],['frog','🐸','animal'],
+  ['cow','🐮','animal'],['bee','🐝','animal'],['lion','🦁','animal'],['ant','🐜','animal'],
+  ['apple','🍎','food'],['banana','🍌','food'],['pear','🍐','food'],['peach','🍑','food'],
+  ['cake','🍰','food'],['egg','🥚','food'],['milk','🥛','food'],['bread','🍞','food'],
+  ['grape','🍇','food'],['corn','🌽','food'],
+  ['sun','☀️','nature'],['moon','🌙','nature'],['star','⭐','nature'],['tree','🌳','nature'],
+  ['flower','🌸','nature'],['cloud','☁️','nature'],['rain','🌧️','nature'],['fire','🔥','nature'],
+  ['book','📖','thing'],['pen','🖊️','thing'],['bag','🎒','thing'],['car','🚗','thing'],
+  ['bus','🚌','thing'],['boat','⛵','thing'],['ball','⚽','thing'],['hat','🧢','thing'],
+  ['cup','🥤','thing'],['bed','🛏️','thing']
+];
+const EN_CONFUSE={
+  A:['H','V','M'],B:['D','P','R'],C:['G','O','Q'],D:['B','P','O'],E:['F','B','L'],
+  F:['E','T','P'],G:['C','O','Q'],H:['N','M','A'],I:['L','J','T'],J:['I','L','U'],
+  K:['X','H','R'],L:['I','T','J'],M:['W','N','H'],N:['M','H','U'],O:['Q','C','D'],
+  P:['Q','B','R'],Q:['P','O','G'],R:['B','P','K'],S:['Z','C','E'],T:['F','I','L'],
+  U:['V','N','J'],V:['U','W','Y'],W:['M','V','N'],X:['K','Y','Z'],Y:['V','X','T'],Z:['S','N','X']
+};
+const EN_COLORS=[
+  ['red','#ff5252','apple 🍎'],['blue','#3d9bff','wave 🌊'],['yellow','#ffd43b','sun ☀️'],
+  ['green','#44cc77','leaf 🌿'],['pink','#ff85b3','peach 🍑'],['orange','#ff922b','carrot 🥕'],
+  ['purple','#9b6dff','grape 🍇'],['black','#24242a','night sky 🌌'],['white','#ffffff','cloud ☁️'],
+  ['brown','#a46338','bear 🐻']
+];
+const EN_NUMS=['','one','two','three','four','five','six','seven','eight','nine','ten'];
+
+function makeEnAbc(code,toLower){
+  const up=String.fromCharCode(65+code),lo=up.toLowerCase();
+  const prompt=toLower?up:lo,ans=toLower?lo:up;
+  const conf=EN_CONFUSE[up];
+  const wrong=shuffle(conf.map(ch=>toLower?ch.toLowerCase():ch).filter(ch=>ch!==ans)).slice(0,2);
+  return {
+    subject:'english',type:'enAbc',code,toLower,prompt,
+    display:`${prompt} → ?`,answer:ans,options:shuffle([ans,...wrong])
+  };
+}
+function makeEnWord(entry){
+  const [word,emoji,cat]=entry;
+  const same=shuffle(EN_WORDS.filter(e=>e[0]!==word&&e[2]===cat)).map(e=>e[0]);
+  const wrong=same.slice(0,2);
+  return {
+    subject:'english',type:'enWord',word,emoji,
+    display:`${emoji} = ?`,answer:word,options:shuffle([word,...wrong])
+  };
+}
+function makeEnColor(entry){
+  const [name,hex,clue]=entry;
+  const wrong=shuffle(EN_COLORS.filter(e=>e[0]!==name).map(e=>e[0])).slice(0,2);
+  return {
+    subject:'english',type:'enColor',colorName:name,hex,clue,
+    display:`🎨 ${clue} = ?`,answer:name,options:shuffle([name,...wrong])
+  };
+}
+function makeEnNum(n){
+  const ans=EN_NUMS[n];
+  const near=shuffle(range(10).map(i=>i+1).filter(x=>x!==n&&Math.abs(x-n)<=3)).slice(0,2).map(x=>EN_NUMS[x]);
+  const pic=pick(['berry','orange','leg']);
+  return {
+    subject:'english',type:'enNum',count:n,pic,
+    display:`Count ${n} = ?`,answer:ans,options:shuffle([ans,...near])
+  };
+}
+
+function options(q){
+  if(q.options&&q.options.length===3) return q.options;
+  if(q.type==='cmp') return ['>','=','<'];
+  const limit=q.type==='small'||(q.type==='blank'&&q.a<=10&&q.c<=10)?10:20;
+  const near=range(limit+1).filter(i=>i!==q.answer&&Math.abs(i-q.answer)<=4);
+  return shuffle([q.answer,...shuffle(near).slice(0,2)]);
+}
+function round(mode){
+  let list;
+  if(plans[mode]){
+    const used=new Set(),steps=shuffle([1,2,3,-1,-2,5]);
+    const signs=shuffle(['>','=','<']);
+    list=plans[mode].map((key,i)=>{
+      const step=key==='seq'?steps.pop():0;
+      const q=pick(pool[key].filter(item=>!used.has(item.display)&&
+        (!step||item.b===step)&&(key!=='pair'||item.answer===signs[i%3])));
+      used.add(q.display);
+      return Object.assign({},q,{options:options(q)});
+    });
+  }else if(mode==='pyMix'){
+    const bank=shuffle(PINYIN_BANK);
+    list=range(12).map(i=>{
+      const make=[makePyTone,makePyInit,makePyRead][i%3];
+      const index=make===makePyInit?bank.findIndex(e=>e[2]&&e[3]):0;
+      return make(bank.splice(index,1)[0]);
+    });
+  }else if(modes[mode][4]==='pinyin'){
+    const bank=mode==='pyInit'?PINYIN_BANK.filter(e=>e[2]&&e[3]):PINYIN_BANK;
+    list=shuffle(bank).slice(0,12).map({pyTone:makePyTone,pyInit:makePyInit,pyRead:makePyRead}[mode]);
+  }else{
+    const letters=n=>shuffle(range(26)).slice(0,n).map((c,i)=>makeEnAbc(c,i%2===0));
+    const words=n=>shuffle(EN_WORDS).slice(0,n).map(makeEnWord);
+    const colors=n=>shuffle(EN_COLORS).slice(0,n).map(makeEnColor);
+    const nums=n=>shuffle(range(10)).slice(0,n).map(i=>makeEnNum(i+1));
+    if(mode==='enAbc')list=letters(12);
+    else if(mode==='enWord')list=words(12);
+    else if(mode==='enColNum')list=shuffle(colors(6).concat(nums(6)));
+    else list=shuffle(letters(3).concat(words(4),colors(3),nums(2)));
+  }
+  list[11].boss=true;
+  return list;
+}
+// 跨科错题恢复：兼容旧版数学错题与新版三科错题
+function restore(item){
+  if(!item||typeof item!=='object')return;
+  if(item.subject==='pinyin'){
+    const entry=PINYIN_BANK.find(e=>e[0]===item.hanzi);
+    if(!entry)return;
+    if(item.type==='pyInit')return makePyInit(entry);
+    if(item.type==='pyTone')return makePyTone(entry);
+    if(item.type==='pyRead')return makePyRead(entry);
+    return;
+  }
+  if(item.subject==='english'){
+    const word=EN_WORDS.find(e=>e[0]===item.word);
+    const color=EN_COLORS.find(e=>e[0]===item.colorName);
+    if(item.type==='enWord'&&word)return makeEnWord(word);
+    if(item.type==='enColor'&&color)return makeEnColor(color);
+    if(item.type==='enNum'&&Number.isInteger(item.count)&&item.count>=1&&item.count<=10)return makeEnNum(item.count);
+    if(item.type==='enAbc'&&Number.isInteger(item.code)&&item.code>=0&&item.code<26)return makeEnAbc(item.code,!!item.toLower);
+    return;
+  }
+  const d=(item.qObj&&item.qObj.display)||item.display;
+  if(typeof d!=='string')return;
+  const display=d.replace(/、/g,',').replace(/−/g,'-').replace(/\s/g,'');
+  for(const key of Object.keys(pool)){
+    const q=pool[key].find(x=>x.display.replace(/ /g,'')===display);
+    if(q)return Object.assign({},q);
+  }
+}
+const storageKey='nailong_grade1_math_v1';
+const today=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
+let save={coins:5,starsByMode:{},unlockedAcc:['none'],equippedAcc:'none',totalSolved:0,todaySolved:0,soundOn:true,voiceOn:true,subject:'math',mistakes:[]};
+try{
+  const data=JSON.parse(localStorage.getItem(storageKey));
+  if(data&&typeof data==='object'){
+    if(Array.isArray(data.mistakes)){
+      for(const item of data.mistakes){
+        const q=restore(item);
+        if(q&&!save.mistakes.some(m=>m.display===q.display))save.mistakes.push(q);
+        if(save.mistakes.length===30)break;
+      }
+    }
+    for(const key of ['coins','todaySolved','totalSolved']){
+      if(Number.isSafeInteger(data[key])&&data[key]>=0)save[key]=data[key];
+    }
+    for(const key of ['soundOn','voiceOn']){
+      if(typeof data[key]==='boolean')save[key]=data[key];
+    }
+    for(const key of Object.keys(modes)){
+      const n=data.starsByMode&&data.starsByMode[key];
+      if([1,2,3].includes(n))save.starsByMode[key]=n;
+    }
+    if(Array.isArray(data.unlockedAcc)){
+      save.unlockedAcc=clothes.map(c=>c[0]).filter(id=>id==='none'||data.unlockedAcc.includes(id));
+    }
+    if(save.unlockedAcc.includes(data.equippedAcc))save.equippedAcc=data.equippedAcc;
+    if(['math','pinyin','english'].includes(data.subject))save.subject=data.subject;
+    save.todayDate=data.todayDate;
+  }
+}catch(e){}
+function checkDay(){
+  const savedDay=typeof save.todayDate==='string'?save.todayDate.split('-').map(Number).join('-'):'';
+  if(savedDay!==today())save.todaySolved=0;
+  save.todayDate=today();
+}
+function persist(){
+  try{localStorage.setItem(storageKey,JSON.stringify(save))}catch(e){}
+}
+checkDay();
+let noteTimer;
+function hideNote(){
+  clearTimeout(noteTimer);
+  noteTimer=null;
+  $('.notice').hidden=true;
+}
+function note(message){
+  const el=$('.notice');
+  el.textContent=message;el.hidden=false;
+  clearTimeout(noteTimer);
+  noteTimer=setTimeout(hideNote,1600);
+}
+// 所有合成音共用一条输出总线。断开总线时，已经排好的音符也不会在取消静音后重播。
+let audio=null,output=null;
+function openAudio(){
+  if(!save.soundOn||document.hidden)return false;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return false;
+    if(!audio||audio.state==='closed'){
+      audio=new AC();
+      output=null;
+    }
+    if(!output){
+      const bus=audio.createGain();
+      bus.gain.value=.84;
+      bus.connect(audio.destination);
+      output=bus;
+    }
+    if(audio.state==='suspended'||audio.state==='interrupted'){
+      const resumed=audio.resume();
+      if(resumed&&typeof resumed.catch==='function')resumed.catch(function(){});
+    }
+    return true;
+  }catch(e){return false}
+}
+function hush(){
+  silent();
+  try{if(output)output.disconnect()}catch(e){}
+  output=null;
+}
+
+// 用短包络、共振峰和连续滑音模拟弹性。木琴尾音的高次泛音先于基音消失。
+function sound(name,n=1){
+  if(!openAudio())return;
+  try{
+    const ctx=audio,zero=ctx.currentTime+.005;
+    const low=ctx.createBiquadFilter();
+    low.type='lowpass';
+    low.frequency.value=({tap:2200,poke:2400,gentle:1800})[name]||5400;
+    low.Q.value=.55;
+    const volume=ctx.createGain();
+    const withLine=speech&&['win','unlock','gentle','poke'].includes(name);
+    volume.gain.value=spoken ? .48 : (withLine ? .68 : 1);
+    low.connect(volume);volume.connect(output);
+
+    function play(source,at,len,level,attack){
+      const start=zero+at,end=start+len;
+      const amp=ctx.createGain();
+      amp.gain.setValueAtTime(.0001,start);
+      amp.gain.linearRampToValueAtTime(level,start+attack);
+      amp.gain.exponentialRampToValueAtTime(.0001,end);
+      source.connect(amp);
+      amp.connect(low);
+      source.start(start);source.stop(end+.01);
+    }
+    function slide(at,len,hz,level,type,attack,vibrato){
+      const osc=ctx.createOscillator(),start=zero+at;
+      osc.type=type||'sine';
+      osc.frequency.setValueAtTime(hz[0],start);
+      for(let i=1;i<hz.length;i++){
+        osc.frequency.exponentialRampToValueAtTime(hz[i],start+len*i/(hz.length-1));
+      }
+      if(vibrato){
+        const wobble=ctx.createOscillator(),depth=ctx.createGain();
+        wobble.frequency.value=7.3;depth.gain.value=vibrato;
+        wobble.connect(depth);depth.connect(osc.frequency);
+        wobble.start(start);wobble.stop(start+len);
+      }
+      play(osc,at,len,level,attack||.009);
+    }
+    // 两组有轻微颤动的共振峰，前响后柔。
+    function vowel(at,len,lowNotes,highNotes,level){
+      slide(at,len,lowNotes,level,'triangle',len*.24,5);
+      slide(at+.012,len*.9,highNotes,level*.31,'sine',len*.2,11);
+    }
+    function mallet(at,f,len,level){
+      slide(at,len,[f*1.012,f,f],level,'sine',.006);
+      slide(at,len*.65,[f*2.008,f*2],level*.35,'sine',.004);
+      slide(at,len*.3,[f*3.94,f*3.91],level*.15,'sine',.003);
+      slide(at+.048,len*.95,[f*.997],level*.18,'sine',.016);
+    }
+    switch(name){
+      case 'tap':
+        slide(0,.132,[310,700,1080,890],.18,'sine',.016);
+        slide(.005,.085,[590,1370,1660],.06,'sine',.014);
+        break;
+      case 'poke':
+        vowel(0,.21,[275,375,320],[590,925,730],.2);
+        vowel(.14,.37,[315,475,439,375],[730,1070,920,720],.2);
+        break;
+      case 'gentle':
+        vowel(0,.41,[410,493,320,255,284],[830,1010,645,520,580],.155);
+        slide(.24,.25,[264,338,300],.079,'sine',.036);
+        break;
+      case 'chime':{
+        const scale=[392,440,494,523,587,659,698,784,880,988,1047,1175];
+        const index=Math.max(0,Math.min(9,Math.floor(n||1)-1));
+        mallet(0,scale[index],.53,.13);
+        mallet(.103,scale[index+2],.66,.12);
+        break;
+      }
+      case 'unlock':
+        [523,659,784,1047,1319,1568].forEach((f,i)=>mallet(i*.068,f,.87,.106));
+        mallet(.42,1047,1.03,.081);
+        break;
+      case 'win':
+        [523,659,784,1047,988,784,880,1047].forEach((f,i)=>{
+          const at=[0,.13,.26,.4,.65,.78,.91,1.05][i];
+          mallet(at,f,i===7?1.16:.55,.119);
+          slide(at,.27,[f*.477,f*.5,f*.505],.058,'triangle',.034);
+        });
+        mallet(1.05,659,.95,.068);mallet(1.05,784,1.04,.061);
+        break;
+    }
+  }catch(e){}
+}
+
+
+// 双语声源缓存：同时精选最清脆的中文声源（拼音读字用）和英文童声/女声（奶龙英语互动与读题用）。
+let speech=null,mandarin=null,english=null,spoken=null,primed=false;
+function cacheVoices(skip){
+  try{
+    const voices=speech&&speech.getVoices?speech.getVoices():[];
+    let bestZh=null,scoreZh=-1,bestEn=null,scoreEn=-1;
+    for(let i=0;i<voices.length;i++){
+      const voice=voices[i],lang=voice.lang||'',name=voice.name||'';
+      if(voice===skip||voice.localService===false)continue;
+      const baseRank=voice.localService===true?100:0;
+      if(/^(zh|cmn)[-_](Hans[-_])?CN($|[-_])/i.test(lang)&&!/yue|cantonese|粤语/i.test(name)){
+        let rank=baseRank;
+        if(/xiaoyi|xiaoxiao|晓伊|晓晓|童声|child|kid/i.test(name))rank+=63;
+        else if(/ting[- ]?ting|mei[- ]?jia|yaoyao|婷婷|美佳|瑶瑶/i.test(name))rank+=49;
+        else if(/huihui|慧慧/i.test(name))rank+=46;
+        else if(/female|女声|小燕|晓萱|晓梦/i.test(name))rank+=12;
+        if(rank>scoreZh){bestZh=voice;scoreZh=rank}
+      }else if(/^en[-_]US($|[-_])/i.test(lang)){
+        let rank=baseRank;
+        if(/child|kid|junior|\bana\b/i.test(name))rank+=80;
+        else if(/samantha|aria|jenny|zira|ava|emma|allison/i.test(name))rank+=55;
+        else if(/google us english|karen|siri|female/i.test(name))rank+=30;
+        if(rank>scoreEn){bestEn=voice;scoreEn=rank}
+      }
+    }
+    mandarin=bestZh;
+    english=bestEn;
+  }catch(e){mandarin=null;english=null}
+}
+try{
+  speech=window.speechSynthesis;
+  if(speech){
+    cacheVoices();
+    speech.onvoiceschanged=()=>{
+      cacheVoices();
+      if(spoken&&spoken.waiting&&((spoken.mood==='readZh')?mandarin:english)){
+        const job=spoken;
+        speak(job.words,job.mood,job.manual);
+      }
+    };
+  }
+}catch(e){}
+
+// 在真实触控的调用栈里启动两种系统接口。静音时留到下次开启声音再尝试。
+function unlockSound(){
+  if(!save.soundOn||document.hidden)return;
+  if(openAudio()){
+    try{
+      const source=audio.createBufferSource();
+      source.buffer=audio.createBuffer(1,1,audio.sampleRate);
+      source.connect(output);source.start(0);
+    }catch(e){}
+  }
+  if(!primed&&speech&&window.SpeechSynthesisUtterance&&(english||mandarin)){
+    try{
+      cacheVoices();
+      if(speech.paused&&speech.resume)speech.resume();
+      const warm=new window.SpeechSynthesisUtterance(' ');
+      warm.voice=english||mandarin;
+      warm.lang=english?'en-US':'zh-CN';warm.volume=0;
+      speech.speak(warm);
+      primed=true;
+    }catch(e){}
+  }
+  document.removeEventListener('touchstart',unlockSound,true);
+  document.removeEventListener('click',unlockSound,true);
+}
+document.addEventListener('touchstart',unlockSound,{capture:true,passive:true});
+document.addEventListener('click',unlockSound,true);
+
+// 只保留一句话。旧语音的迟到回调不能影响当前语音。
+function silent(){
+  const old=spoken;
+  spoken=null;
+  if(old)clearTimeout(old.timer);
+  try{if(speech)speech.cancel()}catch(e){}
+}
+const delivery={
+  read:[1.26,.82],readZh:[1.04,.86],poke:[1.4,.94],gentle:[1.25,.9],
+  hit:[1.34,.94],dress:[1.38,.96],win:[1.4,.94]
+};
+function speak(words,mood,manual=false,retry=false){
+  if(!save.soundOn||document.hidden)return;
+  if((mood==='read'||mood==='readZh')&&!manual&&!save.voiceOn)return;
+  silent();
+  function failed(){if(manual)note('No voice yet. Try again!')}
+  try{
+    if(!speech||!window.SpeechSynthesisUtterance)return failed();
+    const isZh=mood==='readZh';
+    if(!(isZh?mandarin:english))cacheVoices();
+    const chosen=isZh?mandarin:english;
+    if(!chosen){
+      if(retry||!(mood==='read'||mood==='readZh'))return failed();
+      // 部分手机在第一次触摸后才异步提供本地语音列表。
+      const pending={words,mood,manual,waiting:true};
+      spoken=pending;
+      pending.timer=setTimeout(()=>{
+        if(spoken===pending){spoken=null;failed()}
+      },1100);
+      return;
+    }
+    const line=new window.SpeechSynthesisUtterance(words);
+    const voice=delivery[mood]||delivery.poke;
+    line.voice=chosen;
+    line.lang=isZh?'zh-CN':'en-US';
+    line.pitch=voice[0];line.rate=voice[1];line.volume=1;
+    const job={line,mood,timer:0};
+    spoken=job;
+    function done(){
+      if(spoken!==job)return;
+      clearTimeout(job.timer);
+      spoken=null;
+    }
+    line.onend=done;
+    line.onerror=function(event){
+      if(spoken!==job)return;
+      done();
+      if(event&&['canceled','interrupted'].includes(event.error))return;
+      if(!retry&&(mood==='read'||mood==='readZh')){
+        cacheVoices(chosen);
+        const other=isZh?mandarin:english;
+        if(other&&other!==chosen)return speak(words,mood,manual,true);
+        cacheVoices();
+      }
+      failed();
+    };
+    job.timer=setTimeout(function(){
+      if(spoken===job){silent();failed()}
+    },Math.max(5200,words.length*320+1400));
+    if(speech.paused&&speech.resume)speech.resume();
+    speech.speak(line);
+  }catch(e){silent();failed()}
+}
+function read(manual=false){
+  if(!save.soundOn){if(manual)note('Turn on sound first!');return}
+  if(!game||game.locked||!current()||!overlay.hidden)return;
+  const q=current();
+  if(q.subject==='pinyin'){
+    speak(q.hanzi,'readZh',manual);
+    return;
+  }
+  if(q.subject==='english'){
+    if(q.type==='enAbc'){
+      speak(q.toLower?'Find the matching small letter.':'Find the matching big letter.','read',manual);
+    }else if(q.type==='enWord'){
+      speak('What is this?','read',manual);
+    }else if(q.type==='enColor'){
+      speak('What color is this?','read',manual);
+    }else if(q.type==='enNum'){
+      speak('How many? Count them!','read',manual);
+    }
+    return;
+  }
+  const {type,left,c,seq,a,op,b}=q;
+  const opWord=op==='+'?'plus':'minus';
+  let words='';
+  if(type==='cmp')words=`Compare ${left.replace('+','plus').replace('-','minus')} with ${c}. Which sign fits?`;
+  else if(type==='seq')words=`What comes next? ${seq.join(', ')}.`;
+  else if(type==='blank')words=`${a} ${opWord} what equals ${c}?`;
+  else words=`${a} ${opWord} ${b} equals what?`;
+  speak(words,'read',manual);
+}
+
+let game,pokeTimer,nextTimer;
+const current=()=>game&&game.list[game.i];
+// 切屏时同步撤销当前题的回调、语音和飞散粒子。
+const fxTimers=new Set();
+function laterFx(fn,delay){
+  const owner=game,q=current();
+  const id=setTimeout(()=>{
+    fxTimers.delete(id);
+    if(owner!==game||q!==current())return;
+    try{fn()}catch(e){}
+  },delay);
+  fxTimers.add(id);
+}
+function clearFx(){
+  fxTimers.forEach(id=>clearTimeout(id));
+  fxTimers.clear();
+  try{
+    for(const el of Array.from(document.querySelectorAll('.fx,.dmg-pop')))el.remove();
+  }catch(e){}
+}
+function resetScene(){
+  clearTimeout(nextTimer);clearTimeout(pokeTimer);
+  nextTimer=pokeTimer=null;
+  hideNote();
+  clearFx();hush();
+}
+const coins=()=>`<span class="coins" aria-label="Treats ${save.coins}">${icon('leg')}${save.coins}</span>`;
+function audioKeys(){
+  return ['sound','voice'].map((name,i)=>`<button data-do="${name}" aria-pressed="${save[name+'On']}" aria-label="${i?'Auto Read':'Sound'}" class="round jelly ${save[name+'On']?'':'off'}">${icon(name)}</button>`).join('');
+}
+function logo(){
+  // 糖霜描边彩色英文艺术字 Logo：Nailong Fun!
+  const text='Nailong Fun!';
+  const chars=text.split(''),gap=text.indexOf(' ');
+  const xs=[26,58,82,102,126,158,190,214,244,276,308,334];
+  const ys=[58,56,54,53,53,54,55,55,54,55,56,57];
+  const rots=[-6,-3,-1,0,1,3,2,0,-3,-1,3,7];
+  const letters=paint=>chars.map((c,i)=>{
+    if(c===' ')return '';
+    const color=i<gap?'#ffce30':'#44e4d1';
+    const ink=paint?` fill="${color}" stroke="${color}"`:'';
+    return `<text${ink} x="${xs[i]}" y="${ys[i]}" transform="rotate(${rots[i]} ${xs[i]} 36)" text-anchor="middle">${c}</text>`;
+  }).join('');
+  const outline=letters(false);
+  return `<h1 aria-label="Nailong Fun!"><svg viewBox="0 0 364 78" aria-hidden="true" font-size="46" font-weight="1000" stroke-linejoin="round" font-family="Arial Rounded MT Bold,Arial,sans-serif">
+    <g stroke="#58a4ba" stroke-width="15" transform="translate(0 5)">${outline}</g>
+    <g stroke="white" stroke-width="14">${outline}</g>
+    <g stroke="#a2511b" stroke-width="6.5" transform="translate(0 3)">${outline}</g>
+    <g stroke="#a2511b" stroke-width="5.5">${outline}</g>
+    <g stroke-width="1.4">${letters(true)}</g>
+  </svg></h1>`;
+}
+function floatSigns(sub){
+  if(sub==='pinyin')return ['ā','ó','ě','ù'];
+  if(sub==='english')return ['A','b','C','!'];
+  return ['+','2','3','='];
+}
+function home(){
+  resetScene();checkDay();
+  game=null;
+  const sub=save.subject||'math';
+  const signs=floatSigns(sub);
+  const modeList=subjectModes(sub).map(id=>[id,modes[id]]);
+  app.className='home';
+  app.innerHTML=`<div class="hud">${coins()}<span class="spacer"></span>${audioKeys()}</div>
+    <div class="banner">${logo()}
+      <svg style="position:absolute;top:27%;width:100%;height:72%;pointer-events:none" viewBox="0 0 350 190" aria-hidden="true">
+        <g font-size="40" font-weight="1000" stroke-linejoin="round" stroke="#fff" stroke-width="6" style="paint-order:stroke">
+          <text fill="#ff8162" transform="translate(36 79) rotate(-17)">${signs[0]}</text>
+          <text fill="#976af5" transform="translate(274 61) rotate(12)">${signs[1]}</text>
+          <text fill="#308eee" transform="translate(44 127) rotate(11)">${signs[2]}</text>
+          <text fill="#ff7b95" transform="translate(288 136) rotate(-13)">${signs[3]}</text>
+        </g>
+        <g transform="translate(72 14) rotate(-14) scale(.43)" stroke-linejoin="round">${pictures.star}</g>
+        <g transform="translate(321 69) rotate(13) scale(.46)" stroke-linejoin="round">${pictures.star}</g>
+      </svg>
+      <button class="playmate" data-do="poke" aria-label="Play with Nailong">${dragon()}</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Subjects">${subjects.map(([id,name,em,a,b,d])=>`<button class="tab ${sub===id?'on':''}" role="tab" aria-selected="${sub===id}" data-do="tab" data-id="${id}" style="--a:${a};--b:${b};--d:${d}"><span class="em">${em}</span>${name}</button>`).join('')}</div>
+    <div class="levels ${modeList.length===4?'four':''}">${modeList.map(([id,[label,img,tint,edge]])=>`<button class="mode" data-do="start" data-id="${id}" style="--t:${tint};--edge:${edge}"><span class="emblem">${icon(img)}</span>${label}${stars(save.starsByMode[id]||0)}<span class="go center"></span></button>`).join('')}</div>
+    <div class="foot"><button class="jelly" data-do="shop">${icon('shirt')}Shop</button><button class="jelly" data-do="report">${icon('book')}Score${save.mistakes.length?`<span class="dot">${save.mistakes.length}</span>`:''}</button></div>`;
+}
+function heroUnitSVG(){
+  return `<svg viewBox="2 3 44 49" stroke-linejoin="round" aria-hidden="true">
+    <path d="M10 34 Q4 44 10 47 L38 47 Q44 44 38 34 Z" fill="#ff5b69" stroke="#b13943" stroke-width="2"/>
+    <ellipse cx="24" cy="40" rx="11" ry="9" fill="url(#nl-blue)" stroke="#1f549b" stroke-width="2"/><path fill="#fff" d="M19 39h10l-5 6Z"/>
+    <circle cx="24" cy="21" r="14" fill="#ffe1c4" stroke="#a35a31" stroke-width="2"/>
+    <path d="M9 19 C10 6 38 6 39 19 Q24 14 9 19 Z" fill="url(#nl-blue)" stroke="#214d9c" stroke-width="2"/>
+    <polygon points="24,8 26,13 31,13 27,16 28,20 24,18 20,20 21,16 17,13 22,13" fill="#ffe047"/>
+    <circle cx="19" cy="23" r="2.2" fill="#4a2d1b"/><circle cx="29" cy="23" r="2.2" fill="#4a2d1b"/>
+    <path d="M20 28 Q24 31 28 28" fill="none" stroke="#c0583f" stroke-width="2" stroke-linecap="round"/>
+  </svg>`;
+}
+function miniNailongSVG(){
+  return `<svg viewBox="5 3 34 45" aria-hidden="true">
+    <ellipse cx="22" cy="31" rx="13" ry="13" fill="url(#nl-body)" stroke="#b56516" stroke-width="2"/>
+    <ellipse cx="22" cy="34" rx="8" ry="8" fill="#fff6d8"/>
+    <ellipse cx="22" cy="17" rx="13" ry="11" fill="url(#nl-skin)" stroke="#b56516" stroke-width="2"/>
+    <circle cx="17" cy="16" r="4" fill="#fff"/><circle cx="17.4" cy="16" r="3" fill="#138b49"/><circle cx="17.4" cy="16" r="1.9" fill="#111"/>
+    <circle cx="27" cy="16" r="4" fill="#fff"/><circle cx="26.6" cy="16" r="3" fill="#138b49"/><circle cx="26.6" cy="16" r="1.9" fill="#111"/>
+    <path d="M17 22 Q22 26 27 22" fill="none" stroke="#8a3c22" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="16" cy="44" r="2.3" fill="#6b3a1e"/><circle cx="28" cy="44" r="2.3" fill="#6b3a1e"/>
+  </svg>`;
+}
+function renderBattleHTML(){
+  const {heroHp,heroMax,enemyHp,enemyMax,combo}=game;
+  const heroes=range(heroMax).map(idx=>`<span class="unit ${idx<heroHp?'alive':'ko'}" data-hero="${idx}">${heroUnitSVG()}</span>`).join('');
+  const enemies=range(enemyMax).map(idx=>`<span class="unit ${idx<enemyHp?'alive':'ko'}" data-enemy="${idx}">${miniNailongSVG()}</span>`).join('');
+  return `<div class="battle">
+    <div class="army-box hero-box" id="heroBox">
+      <div class="army-head"><span class="army-title">My Team</span><span class="army-num" id="heroCount">${heroHp}</span></div>
+      <div class="hero-squad">${heroes}</div>
+    </div>
+    <div class="vs-mid">
+      <span class="vs-badge">VS</span>
+      <div class="vs-msg" id="line" role="status">${questionLine(current())}</div>
+      ${combo>=2?`<span class="vs-combo" id="comboTag">${combo} in a row!</span>`:''}
+    </div>
+    <div class="army-box enemy-box" id="enemyBox">
+      <div class="army-head"><span class="army-title">Nailong Army</span><span class="army-num" id="enemyCount">${enemyHp}</span></div>
+      <div class="enemy-body">
+        <div class="enemy-squad">${enemies}</div>
+        <div class="boss-wrap">${dragon()}</div>
+      </div>
+    </div>
+  </div>`;
+}
+function poke(){
+  clearTimeout(pokeTimer);
+  const [mood,line]=pick([['happy','My army is ready!'],['think','Can you beat us?'],['eat','Haha! That tickles!'],['encourage','Let us battle!']]);
+  sound('poke');
+  const greetings={happy:'Hi! My Nailong army is ready!',think:'Can you beat my army? Hehe!',eat:'Haha! That tickles!',encourage:'Let us battle! Pick a level!'};
+  speak(greetings[mood],'poke');
+  const btn=$('.playmate');
+  btn.innerHTML=dragon(mood)+`<span class="poke">${line}</span>`;
+  pokeTimer=setTimeout(()=>btn.innerHTML=dragon(),1900);
+}
+function start(mode){
+  resetScene();
+  const list=mode==='review'?save.mistakes.slice(0,12).map(q=>
+    Object.assign({},q,{boss:false,options:options(q)})):round(mode);
+  if(!list.length)return home();
+  game={mode,list,i:0,earned:0,combo:0,heroMax:list.length,heroHp:list.length,enemyMax:list.length,enemyHp:list.length,doneCount:0};
+  showQuestion();
+}
+function renderPrompt(q){
+  if(q.subject==='pinyin'){
+    if(q.type==='pyTone'){
+      return `<div class="prompt-stage"><span class="prompt-pic">${q.emoji}</span><span class="prompt-char" lang="zh-CN">${q.hanzi}</span><span class="prompt-sub">${q.base} → <i>?</i></span></div>`;
+    }
+    if(q.type==='pyInit'){
+      return `<div class="prompt-stage"><span class="prompt-pic">${q.emoji}</span><span class="prompt-char" lang="zh-CN">${q.hanzi}</span><span class="prompt-sub"><i>?</i> + ${finalParts(q.fin)}</span></div>`;
+    }
+    return `<div class="prompt-stage"><span class="prompt-pic">${q.emoji}</span><span class="prompt-char" lang="zh-CN">${q.hanzi}</span><span class="prompt-sub">= <i>?</i></span></div>`;
+  }
+  if(q.subject==='english'){
+    if(q.type==='enAbc'){
+      return `<div class="prompt-stage"><span class="prompt-abc">${q.prompt}</span><span class="prompt-sub">→ <i>?</i></span></div>`;
+    }
+    if(q.type==='enWord'){
+      return `<div class="prompt-stage"><span class="prompt-pic">${q.emoji}</span><span class="prompt-sub">= <i>?</i></span></div>`;
+    }
+    if(q.type==='enColor'){
+      const border=q.colorName==='white'?'border-color:#d8cbb0;':'';
+      return `<div class="prompt-stage"><span class="swatch" style="background:${q.hex};${border}"></span><span class="prompt-sub">= <i>?</i></span></div>`;
+    }
+    return `<div class="prompt-stage"><div class="count-pic">${range(q.count).map(()=>icon(q.pic)).join('')}</div><span class="prompt-sub">= <i>?</i></span></div>`;
+  }
+  const text=q.display.replace(/-/g,'−').replace(/\( \? \)|○|\?/,m=>m.length>1?'(<i>?</i>)':'<i>?</i>');
+  return text.split(' ').map(t=>`<span>${t}</span>`).join('');
+}
+function questionLine(q){
+  if(q.type==='pyTone')return 'Pick the tone!';
+  if(q.type==='pyInit')return 'First sound?';
+  if(q.type==='pyRead')return 'Read Pinyin!';
+  if(q.type==='enAbc')return q.toLower?'Small letter?':'Big letter?';
+  if(q.type==='enWord')return 'What is it?';
+  if(q.type==='enColor')return 'What color?';
+  if(q.type==='enNum')return 'How many?';
+  if(q.type==='seq')return 'What is next?';
+  if(q.type==='cmp')return 'Which sign?';
+  return 'Find the number!';
+}
+function showQuestion(){
+  const q=current(), {mode,heroHp,enemyHp}=game;
+  clearFx();silent();
+  Object.assign(game,{help:false,miss:false,locked:false});
+  const isWordOpt=q.subject!=='math'&&q.type!=='enAbc';
+  const modeLabel=mode==='review'?'Try Again':q.boss?'Boss · 2 Treats!':modes[mode][0];
+  const pct=Math.round(100*heroHp/Math.max(1,heroHp+enemyHp));
+  app.className='quiz';
+  app.innerHTML=`<div class="hud">
+    <button class="round jelly" data-do="leave" aria-label="Back to Home">${icon('back')}</button>
+    <div class="progress"><span id="hudBattle">🦸 ${heroHp}  ⚔️  🦖 ${enemyHp}</span><div class="track tug"><div id="tugBar" style="width:${pct}%"></div></div></div>${audioKeys()}</div>
+    <div class="stage">${renderBattleHTML()}</div>
+    <section class="problem panel">
+      <div class="label">${modeLabel} · ${game.i+1}/${game.list.length}</div>
+      <div class="formula ${q.type}">${renderPrompt(q)}</div>
+      <div class="tools">
+        <button class="jelly blue" data-do="read">${icon('sound')}Read</button>
+        <button class="jelly orange" data-do="hint" aria-controls="help" aria-expanded="false">${icon('bulb')}<span>Help</span></button>
+      </div>
+      <div class="aid" id="help" hidden></div>
+    </section>
+    <div class="answers" role="group" aria-label="Pick one">${q.options.map((v,j)=>`<button class="answer jelly ${isWordOpt?'word ':''}${['pink','orange','mint'][j]}" data-do="answer" data-id="${j}">${v==='<'?'&lt;':v}${q.type==='cmp'?`<small>${['Bigger','Same','Less'][j]}</small>`:''}</button>`).join('')}</div>`;
+  read();
+}
+function setActor(mood,line){
+  const actor=$('.boss-wrap');
+  if(actor)actor.innerHTML=dragon(mood);
+  const el=$('#line');
+  if(el)el.textContent=line;
+}
+function popDmg(boxId,text,isCrit){
+  const box=$(boxId);
+  if(!box)return;
+  box.classList.remove('hit');
+  void box.offsetWidth;
+  box.classList.add('hit');
+  const tag=document.createElement('div');
+  tag.className='dmg-pop'+(isCrit?' crit':'');
+  tag.textContent=text;
+  box.appendChild(tag);
+  laterFx(()=>tag.remove(),820);
+}
+function updateBattleHud(){
+  const {heroHp,enemyHp}=game;
+  const h=$('#hudBattle'),bar=$('#tugBar'),hc=$('#heroCount'),ec=$('#enemyCount');
+  if(h)h.textContent=`🦸 ${heroHp}  ⚔️  🦖 ${enemyHp}`;
+  if(bar)bar.style.width=`${Math.round(100*heroHp/Math.max(1,heroHp+enemyHp))}%`;
+  if(hc)hc.textContent=heroHp;
+  if(ec)ec.textContent=enemyHp;
+}
+function flyOut(side,index){
+  const unit=$(`[data-${side}="${index}"]`);
+  if(!unit)return;
+  unit.classList.remove('alive');
+  unit.classList.add('flyout');
+  laterFx(()=>{
+    unit.classList.remove('flyout');
+    unit.classList.add('ko');
+  },500);
+}
+function heroAttackFx(btn,bonus){
+  try{
+    const from=btn.getBoundingClientRect(),enemyBox=$('#enemyBox');
+    if(!enemyBox)return;
+    const to=enemyBox.getBoundingClientRect();
+    const x=from.left+from.width/2-23,y=from.top+from.height/2-23;
+    const tx=to.left+to.width/2,ty=to.top+to.height/2;
+    effect(icon('star'),range(15).map(i=>{
+      const t=i/14;
+      const px=x+(tx-23-x)*t+(x<tx?1:-1)*55*Math.sin(Math.PI*t);
+      const py=y+(ty-23-y)*t-95*Math.sin(Math.PI*t);
+      return {transform:`translate(${px}px,${py}px) rotate(${t*420}deg) scale(${1.15-.35*t})`};
+    }),420);
+    laterFx(()=>{
+      updateBattleHud();
+      flyOut('enemy',game.enemyHp);
+      popDmg('#enemyBox',bonus?'★ −1':'−1',bonus);
+      setActor('encourage',bonus?'Super! +2 treats':'Nice hit!');
+      if(overlay.hidden)sound('chime',game.combo);
+      burst(tx,ty,bonus?18:8);
+    },380);
+  }catch(e){}
+}
+function enemyCounterFx(){
+  try{
+    const fromBox=$('#enemyBox'),toBox=$('#heroBox');
+    if(!fromBox||!toBox)return;
+    const from=fromBox.getBoundingClientRect(),to=toBox.getBoundingClientRect();
+    const x=from.left+from.width/2-18,y=from.top+from.height/2-18;
+    const tx=to.left+to.width/2,ty=to.top+to.height/2;
+    effect('<div style="font-size:32px;line-height:1">💥</div>',range(13).map(i=>{
+      const t=i/12;
+      const px=x+(tx-18-x)*t;
+      const py=y+(ty-18-y)*t-55*Math.sin(Math.PI*t);
+      return {transform:`translate(${px}px,${py}px) scale(${.8+.4*Math.sin(Math.PI*t)})`};
+    }),340,36);
+    laterFx(()=>{
+      updateBattleHud();
+      flyOut('hero',game.heroHp);
+      popDmg('#heroBox','−1',false);
+    },300);
+  }catch(e){}
+}
+// 每一格都是独立按钮，拿走的数单独计数，不混入剩余数
+function cell(content,kind=''){
+  return `<button class="cell ${kind}" data-do="count" aria-label="${kind==='gone'?'Crossed':'Count'}" aria-pressed="false">${content}</button>`;
+}
+function toneSlideSVG(t){
+  const paths=['','M5 10 L41 10','M6 22 L40 7','M5 11 L23 23 L41 8','M6 7 L40 23'];
+  return `<svg viewBox="0 0 46 28" aria-hidden="true"><path d="${paths[t]}" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function aid(q){
+  if(q.subject==='pinyin'){
+    if(q.type==='pyTone'){
+      const names=['','1 Flat','2 Up','3 Dip','4 Down'];
+      return `<b>Tone Slide!</b> Tap <b>Read</b> to hear <b lang="zh-CN">${q.hanzi}</b>
+        <div class="tone-grid">${[1,2,3,4].map(t=>`<div class="tone-card">${toneSlideSVG(t)}<span>${names[t]}</span></div>`).join('')}</div>`;
+    }
+    if(q.type==='pyInit'){
+      return `<b>Sound it out!</b> Tap <b>Read</b> for <b lang="zh-CN">${q.hanzi}</b>
+        <br>Listen for the first sound!`;
+    }
+    return q.init
+      ?'Tap <b>Read</b>. Listen for the first sound.<br>Then check the tone.'
+      :'Tap <b>Read</b>. Listen to the whole sound.<br>Which way does the tone go?';
+  }
+  if(q.subject==='english'){
+    if(q.type==='enAbc'){
+      return `<b>Big and small</b><br>${q.code<2?'C → c &nbsp; D → d':'A → a &nbsp; B → b'}<br>Find the same letter.`;
+    }
+    if(q.type==='enWord'){
+      return '<b>Say the name.</b><br>Listen for the first sound.<br>Look at the first letter.';
+    }
+    if(q.type==='enColor'){
+      return `<b>Look at this! ${q.clue}</b><br>Which color matches the dot?`;
+    }
+    return `<b>Tap each one to count!</b><div class="frame">${range(q.count).map(()=>cell(icon(q.pic))).join('')}</div>`;
+  }
+  const {a,b,c,type,seq,op,answer}=q;
+  const add=op==='+';
+  if(type==='cmp'){
+    return `${op?'Do the math first.<br>':''}The open side faces the bigger number.<br>Use <b>=</b> for the same number.`;
+  }
+  if(type==='seq'){
+    return `<b>Hop ${Math.abs(b)} ${b>0?'forward':'back'} each time!</b>
+      <div class="row steps">${[...seq,'?'].map(v=>`<span>${v}</span>`).join('')}</div>From ${seq[3]}, ${b>0?'add':'take away'} ${Math.abs(b)}!`;
+  }
+  if(type==='ten'){
+    const extra=add?b-(10-a):a-10;
+    const bead='<span class="bead"></span>';
+    const text=add?`<b>Make 10!</b> Split ${b} into ${10-a} and ${extra}<br>${a} + ${10-a} = 10, then + ${extra}`:
+      `<b>Take from 10!</b> Split ${a} into 10 and ${extra}<br>10 − ${b} = ${10-b}, then + ${extra}`;
+    return `${text}<div class="frame">${range(10).map(i=>cell(bead,add?(i<a?'':'extra'):i<10-b?'':'gone')).join('')}</div>
+      <div class="outside">${range(extra).map(()=>cell(bead,'extra')).join('')}</div>`;
+  }
+  if(type==='blank'){
+    const total=add?c:a,known=add?a:c;
+    return `<b>${add?'How many more?':'How many gone?'}</b> Tap the orange dots!<br>${total} dots in all. ${known} blue.
+      <div class="frame ${total>10?'compact':''}">${range(total).map(i=>cell('<span class="bead"></span>',i>=known?'extra':'')).join('')}</div>`;
+  }
+  const n=add?a+b:a;
+  return `${add?'Tap to count them all!':`${b} crossed out. Count what is left!`}<div class="frame">${range(n).map(i=>cell(icon(add&&i>=a?'orange':'berry'),!add&&i>=answer?'gone':'')).join('')}</div>`;
+}
+function hint(){
+  game.help=!game.help;
+  const btn=$('[data-do="hint"]');
+  btn.classList.remove('glow');
+  btn.setAttribute('aria-expanded',game.help);
+  btn.querySelector('span').textContent=game.help?'Hide':'Help';
+  $('.aid').hidden=!game.help;
+  $('.aid').innerHTML=game.help?aid(current()):'';
+  app.classList.toggle('helping',game.help);
+  setActor(game.help?'think':'idle',questionLine(current()));
+  read();
+}
+function count(btn){
+  const selector=btn.matches('.gone')?'.gone':current().type==='blank'&&btn.matches('.extra')?'.extra':current().type==='blank'?':not(.extra)':':not(.gone)';
+  if(btn.matches('.lit')){
+    for(const el of Array.from(document.querySelectorAll('.cell'+selector+'.lit'))){
+      el.classList.remove('lit');el.querySelector('strong').remove();el.setAttribute('aria-pressed',false);
+    }
+    return;
+  }
+  btn.classList.add('lit');btn.setAttribute('aria-pressed',true);
+  const n=document.querySelectorAll('.cell'+selector+'.lit').length;
+  btn.insertAdjacentHTML('beforeend',`<strong>${n}</strong>`);
+  sound('chime',n);
+}
+
+
+// 每个粒子的动画独立结束并回收，不干扰下一题
+function effect(html,frames,duration,size=46){
+  let el;
+  try{
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    el=document.createElement('div');
+    if(!el.animate)return;
+    el.className='fx';el.innerHTML=html;el.style.width=el.style.height=size+'px';
+    document.body.appendChild(el);
+    const anim=el.animate(frames,{duration,easing:'ease-out',fill:'forwards'});
+    laterFx(()=>el.remove(),duration+50);
+    anim.onfinish=()=>{try{el.remove()}catch(e){}};
+  }catch(e){if(el&&el.parentNode)el.parentNode.removeChild(el)}
+}
+function burst(x,y,n=23){
+  try{
+    for(let i=0;i<n;i++){
+      const dx=rand(-170,170),dy=rand(-150,10);
+      effect(i%3?`<div style="border-radius:3px;width:8px;height:15px;background:${pick(['#f95876','#a55dfc','#ffd437','#38dba0','#4bbfff'])}"></div>`:icon('star'),[
+        {transform:`translate(${x}px,${y}px) scale(.3)`},
+        {transform:`translate(${x+dx}px,${y+dy}px) rotate(160deg)`},
+        {transform:`translate(${x+dx*1.3}px,${y+dy+165}px) rotate(320deg)`,opacity:0}
+      ],rand(660,1060),21);
+    }
+  }catch(e){}
+}
+// 每次作答只提交一次。先排好切题或解锁，再运行可选的动画和语音。
+function scheduleStep(correct){
+  const owner=game,q=current(),lost=!game.heroHp;
+  clearTimeout(nextTimer);
+  function advance(){
+    if(game!==owner||current()!==q||game.finished)return;
+    nextTimer=null;
+    if(!overlay.hidden){
+      game.resume=advance;
+      return;
+    }
+    if(lost||!game.enemyHp)return finish(!lost);
+    if(correct){
+      game.i++;
+      showQuestion();
+    }else{
+      game.locked=false;
+      if(spoken&&spoken.mood==='hit')silent();
+      updateBattleHud();
+      for(const button of Array.from(app.querySelectorAll('.answer:not(.wrong),.tools button,.cell')))button.disabled=false;
+    }
+  }
+  nextTimer=setTimeout(()=>{
+    if(game!==owner||current()!==q)return;
+    // 反馈最多多等半秒，避免语音引擎漏报结束造成卡题。
+    if((correct||lost)&&spoken&&spoken.mood==='hit')nextTimer=setTimeout(advance,500);
+    else advance();
+  },lost||correct?1250:850);
+}
+function answer(btn,index){
+  if(!game||game.locked||game.finished||btn.disabled||!app.contains(btn)||!overlay.hidden)return;
+  game.locked=true;
+  const q=current(),correct=q.options[index]===q.answer;
+  silent();clearFx();checkDay();
+  let bonus=false;
+  if(correct){
+    if(!game.miss)game.combo++;
+    // 一题对应一名敌兵，三连击与关底奖励翻倍，不跳过剩下的题。
+    bonus=q.boss||(game.mode!=='review'&&game.combo>0&&game.combo%3===0);
+    const gain=bonus?2:1;
+    game.earned+=gain;save.coins+=gain;
+    save.todaySolved++;save.totalSolved++;game.doneCount++;game.enemyHp--;
+    if(game.mode==='review')save.mistakes=save.mistakes.filter(m=>m.display!==q.display);
+  }else{
+    game.miss=true;game.combo=0;game.heroHp--;
+    if(!save.mistakes.some(m=>m.display===q.display)){
+      save.mistakes.unshift(q);
+      save.mistakes.length=Math.min(30,save.mistakes.length);
+    }
+  }
+  scheduleStep(correct);
+  persist();
+  for(const button of Array.from(app.querySelectorAll('.answer,.tools button,.cell')))button.disabled=true;
+  if(!game.heroHp||!game.enemyHp)$('[data-do="leave"]').disabled=true;
+  const hintBtn=$('[data-do="hint"]');
+  try{
+    if(!correct){
+      btn.classList.add('wrong');
+      const combo=$('#comboTag');
+      if(combo)combo.remove();
+      if(!game.help&&game.heroHp)hintBtn.classList.add('glow');
+      setActor('happy',game.heroHp?'Try again!':'Oh no!');
+      sound('gentle');
+      enemyCounterFx();
+      speak(game.heroHp?'Try again!':'Good try!','hit');
+      return;
+    }
+    btn.classList.add('right');
+    const slot=$('.formula i');
+    if(slot&&q.subject==='math'){slot.textContent=q.answer;slot.classList.add('solved')}
+    hintBtn.classList.remove('glow');
+    heroAttackFx(btn,bonus);
+    speak(bonus?'Super hit!':pick(['Nice hit!','Well done!','Great job!']),'hit');
+  }catch(e){}
+}
+function finish(won=true){
+  if(!game||game.finished)return;
+  game.finished=game.locked=true;
+  resetScene();
+  const {mode,doneCount,earned,heroHp,heroMax,enemyHp}=game,review=mode==='review';
+  if(!won){
+    sound('gentle');speak('Good try! Let us play again!','gentle');
+    app.className='result';
+    app.innerHTML=`${dragon('encourage')}<section class="panel">
+      <h2>Army Down!</h2>
+      <p style="font-size:16px;color:#8a5632;margin:6px 0 14px;">Good try! Keep your treats and try again!</p>
+      <div class="stats">
+        <div>Hits<b>${doneCount}</b></div>
+        <div>Left<b>${enemyHp}</b></div>
+        <div>Treats<b>+${earned}</b></div>
+      </div>
+      <div class="row">
+        <button class="jelly big" data-do="home">Home</button>
+        <button class="jelly orange big" data-do="start" data-id="${mode}">Try Again</button>
+      </div></section>`;
+    return;
+  }
+  const ratio=heroMax?heroHp/heroMax:1;
+  const score=ratio>=.85?3:ratio>=.5?2:1;
+  if(!review)save.starsByMode[mode]=Math.max(save.starsByMode[mode]||0,score);
+  persist();sound('win');
+  speak('You win! You are a hero!','win');
+  app.className='result';
+  app.innerHTML=`${dragon('happy')}<section class="panel">
+    <h2>${review?'Great Work! ⭐':'YOU WIN! 🏆'}</h2>
+    ${stars(score)}
+    <div class="stats">
+      <div>My Team<b>${heroHp}/${heroMax}</b></div>
+      <div>Hits<b>${doneCount}</b></div>
+      <div>Treats<b>+${earned}</b></div>
+    </div>
+    <div class="row">
+      <button class="jelly big" data-do="home">Home</button>
+      ${review&&!save.mistakes.length?'<button class="jelly orange big" data-do="shop">Shop</button>':`<button class="jelly orange big" data-do="start" data-id="${mode}">${review?'Next':'Play Again'}</button>`}
+    </div></section>`;
+  burst(innerWidth/2,innerHeight*.4);
+}
+function modal(label,body){
+  if(overlay.hidden)hideNote();
+  overlay.innerHTML=`<section class="sheet panel" role="dialog" aria-modal="true" aria-label="${label}">
+    <header><h2>${label}</h2><button class="jelly close round" data-do="close" aria-label="Close">×</button></header>${body}</section>`;
+  overlay.hidden=false;
+  app.inert=true;
+  try{overlay.querySelector('.close').focus({preventScroll:true})}catch(e){}
+}
+function closeModal(){
+  hideNote();
+  overlay.hidden=true;overlay.innerHTML='';app.inert=false;
+}
+function shop(){
+  clearTimeout(pokeTimer);
+  const mate=$('.playmate');
+  if(mate)mate.innerHTML=dragon();
+  modal('Dress Up',`<div class="row">${coins()}<span style="font-size:15px">Tap to wear!</span></div>
+    <div class="shop">${clothes.map(([id,label,cost],i)=>{
+      const worn=save.equippedAcc===id;
+      return `<button class="item ${worn?'worn':''}" data-do="wear" data-id="${i}">${dragon('idle',id)}${label}
+        <span>${worn?'✓ On':save.unlockedAcc.includes(id)?'Wear':icon('leg')+cost}</span></button>`;
+    }).join('')}</div>`);
+}
+function wear(i){
+  const [id,label,cost]=clothes[i];
+  if(!save.unlockedAcc.includes(id)){
+    if(save.coins<cost){note(`Need ${cost-save.coins} more treats!`);return}
+    save.coins-=cost;save.unlockedAcc.push(id);
+    sound('unlock');note('Unlocked '+label+'!');
+    const hat=id==='strawberry'||id==='chef';
+    speak(hat?'Yay! I got a new hat!':'Yay! I love my new look!','dress');
+  }else if(id!==save.equippedAcc){
+    speak(id==='none'?'Hehe! Classic me!':'Hehe! Do I look cute?','dress');
+  }
+  save.equippedAcc=id;persist();
+  const actor=app.querySelector('.result .dragon');
+  if(actor)actor.outerHTML=dragon(game?'happy':'idle');
+  const balance=app.querySelector('.coins');
+  if(balance)balance.outerHTML=coins();
+  shop();
+}
+function subjectModes(subId){
+  return Object.keys(modes).filter(id=>modes[id][4]===subId);
+}
+function subjectStarSum(subId){
+  const keys=subjectModes(subId);
+  const got=keys.reduce((s,k)=>s+(save.starsByMode[k]||0),0);
+  return `${got}/${keys.length*3}`;
+}
+function report(){
+  checkDay();
+  const list=save.mistakes;
+  modal('My Score',`<div class="stats">
+    <div>Today<b>${save.todaySolved}</b></div><div>Total<b>${save.totalSolved}</b></div><div>Treats<b>${save.coins}</b></div></div>
+    <div class="sub-stars">${subjects.map(([id,name,em])=>`<div class="sub-chip"><span>${em} ${name}</span><b>${subjectStarSum(id)} ★</b></div>`).join('')}</div>
+    <p>Mistakes · ${list.length}</p>
+    <div class="book">${list.length?list.map(q=>`<div class="entry"><span>${q.display}</span><b>${q.answer==='<'?'&lt;':q.answer}</b></div>`).join(''):'<div class="empty">No mistakes! You are super!</div>'}</div>
+    ${list.length?'<button class="jelly orange big" data-do="start" data-id="review">Try Again</button>':''}`);
+}
+function toggle(name){
+  const key=name+'On';
+  save[key]=!save[key];persist();
+  $(`[data-do="${name}"]`).classList.toggle('off',!save[key]);
+  $(`[data-do="${name}"]`).setAttribute('aria-pressed',save[key]);
+  if(name==='sound'){
+    if(save.soundOn){unlockSound();sound('tap')}
+    else hush();
+    note(save.soundOn?'Sound On':'Sound Off');
+    return;
+  }
+  note((save.voiceOn?'Auto Read On':'Auto Read Off')+(save.soundOn?'':' (Muted)'));
+  if(!save.voiceOn){
+    if(spoken&&(spoken.mood==='read'||spoken.mood==='readZh'))silent();
+  }else if(save.soundOn&&game&&!game.locked){
+    read();
+  }
+}
+document.addEventListener('click',event=>{
+  const target=event.target&&event.target.nodeType===1?event.target:event.target&&event.target.parentElement;
+  const btn=target&&target.closest?target.closest('button'):null;
+  if(!btn||btn.disabled||!document.body.contains(btn)||(!overlay.hidden&&!overlay.contains(btn)))return;
+  const {do:action,id}=btn.dataset;
+  if(!['sound','poke','count','answer'].includes(action))sound('tap');
+  switch(action){
+    case 'tab':
+      if(id&&id!==save.subject){save.subject=id;persist();home();}
+      break;
+    case 'sound':case 'voice':toggle(action);break;
+    case 'poke':poke();break;
+    case 'start':closeModal();start(id);break;
+    case 'answer':if(!game.locked)answer(btn,+id);break;
+    case 'count':count(btn);break;
+    case 'read':read(true);break;
+    case 'hint':hint();break;
+    case 'leave':
+      hush();
+      modal('Take a break?',`<p>You keep your treats!</p><div class="row"><button class="jelly big" data-do="home">Home</button><button class="jelly mint big" data-do="close">Keep Going</button></div>`);
+      break;
+    case 'home':closeModal();home();break;
+    case 'report':silent();report();break;
+    case 'shop':silent();shop();break;
+    case 'wear':wear(+id);break;
+    case 'close':
+      closeModal();
+      if(game&&game.resume){
+        const resume=game.resume;
+        game.resume=null;
+        resume();
+      }
+      break;
+  }
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+home();
+
+</script>
+</body>
+</html>
+
