@@ -1238,13 +1238,30 @@ function unlockTtsAudio(){
     }
   }catch(e){}
 }
-function ttsUrls(words,isZh){
-  const q=encodeURIComponent(words);
-  return [
-    isZh?`https://dict.youdao.com/dictvoice?audio=${q}&le=zh`:`https://dict.youdao.com/dictvoice?audio=${q}&type=2`,
-    `https://fanyi.baidu.com/gettts?lan=${isZh?'zh':'en'}&text=${q}&spd=3&source=web`
-  ];
-}
+// 同源微软 Neural 真人童声 MP3 映射表（零跨域、零防盗链、微信/手机秒响）。
+const CLIP_MAP={
+  'What word is this?':'q_what_word',
+  'What color is it?':'q_what_color',
+  'How many?':'q_how_many',
+  'Find the small letter!':'q_small_letter',
+  'Find the big letter!':'q_big_letter',
+  'Hi! My Nailong army is ready!':'m_hi',
+  'Can you beat my army? Hehe!':'m_beat',
+  'Haha! That tickles!':'m_tickle',
+  'Let us battle! Pick a level!':'m_battle',
+  'Try again!':'m_try',
+  'Good try!':'m_lose',
+  'Good try! Let us play again!':'m_lose',
+  'Super hit!':'m_super',
+  'Nice hit!':'m_nice',
+  'Well done!':'m_good',
+  'Great job!':'m_super',
+  'You win! You are a hero!':'m_win',
+  'Yay! I got a new hat!':'m_hat',
+  'Yay! I love my new look!':'m_look',
+  'Hehe! Classic me!':'m_classic',
+  'Hehe! Do I look cute?':'m_cute'
+};
 // 只保留一句话。旧语音的迟到回调不能影响当前语音。
 function silent(){
   const old=spoken;
@@ -1300,19 +1317,16 @@ function speakLocal(words,mood,manual,retry,onFail){
     speech.speak(line);
   }catch(e){silent();onFail()}
 }
-function speak(words,mood,manual=false){
+function playClips(keys,mood,manual,fallbackWords){
   if(!save.soundOn||document.hidden)return;
   if((mood==='read'||mood==='readZh')&&!manual&&!save.voiceOn)return;
   silent();
-  function failed(){if(manual)note('No voice yet. Tap Read again!')}
-  const isZh=mood==='readZh';
+  function failed(){if(manual)note('Turn up phone volume and tap Read!')}
   const el=getTtsAudio();
-  const canOnline=el&&navigator.onLine!==false&&/^https?:$/i.test(location.protocol);
-  if(!canOnline){
-    speakLocal(words,mood,manual,false,failed);
+  if(!el||!keys||!keys.length){
+    speakLocal(fallbackWords||'',mood,manual,false,failed);
     return;
   }
-  const urls=ttsUrls(words,isZh);
   const job={mood,timer:0,idx:0};
   spoken=job;
   function done(){
@@ -1321,39 +1335,67 @@ function speak(words,mood,manual=false){
     if(el){el.onended=null;el.onerror=null;}
     spoken=null;
   }
-  function tryUrl(idx){
+  function fallback(){
+    done();
+    speakLocal(fallbackWords||'',mood,manual,false,failed);
+  }
+  function step(idx){
     if(spoken!==job)return;
-    if(idx>=urls.length){
-      done();
-      speakLocal(words,mood,manual,false,failed);
-      return;
-    }
+    if(idx>=keys.length){done();return;}
     job.idx=idx;
     clearTimeout(job.timer);
     job.timer=setTimeout(function(){
-      if(spoken===job)tryUrl(idx+1);
-    },5500);
+      if(spoken===job)step(idx+1);
+    },3800);
     try{
       el.muted=false;
       el.volume=1;
-      el.onended=done;
-      el.onerror=function(){if(spoken===job)tryUrl(idx+1)};
-      el.src=urls[idx];
-      try{el.playbackRate=isZh ? 0.92 : (mood==='read' ? 0.92 : 1)}catch(e){}
+      el.onended=function(){if(spoken===job)step(idx+1)};
+      el.onerror=function(){if(spoken===job)fallback()};
+      el.src='./audio/'+keys[idx]+'.mp3';
+      try{el.playbackRate=1}catch(e){}
       const p=el.play();
       if(p&&typeof p.catch==='function'){
-        p.catch(function(){if(spoken===job)tryUrl(idx+1)});
+        p.catch(function(){if(spoken===job)fallback()});
       }
-    }catch(e){tryUrl(idx+1)}
+    }catch(e){fallback()}
   }
-  tryUrl(0);
+  step(0);
+}
+function speak(words,mood,manual=false){
+  const clip=CLIP_MAP[words];
+  if(clip){
+    playClips([clip],mood,manual,words);
+    return;
+  }
+  if(!save.soundOn||document.hidden)return;
+  if((mood==='read'||mood==='readZh')&&!manual&&!save.voiceOn)return;
+  silent();
+  speakLocal(words,mood,manual,false,function(){if(manual)note('Turn up phone volume and tap Read!')});
+}
+function mathClips(q){
+  const {type,a,op,b,c,seq}=q;
+  const opKey=op==='+'?'op_plus':'op_minus';
+  const num=n=>'num_'+Math.max(0,Math.min(20,n));
+  if(type==='cmp'){
+    return op?['q_compare',num(a),opKey,num(b),'op_and',num(c)]:['q_compare',num(a),'op_and',num(c)];
+  }
+  if(type==='seq'){
+    return ['q_what_next'].concat(seq.map(num));
+  }
+  if(type==='blank'){
+    return [num(a),opKey,'op_what','op_equals',num(c)];
+  }
+  return [num(a),opKey,num(b),'op_equals','op_what'];
 }
 function read(manual=false){
   if(!save.soundOn){if(manual)note('Turn on sound first!');return}
   if(!game||game.locked||!current()||!overlay.hidden)return;
   const q=current();
   if(q.subject==='pinyin'){
-    speak(q.hanzi,'readZh',manual);
+    const pyIdx=PINYIN_BANK.findIndex(e=>e[0]===q.hanzi);
+    if(pyIdx>=0)playClips(['py_'+pyIdx],'readZh',manual,q.hanzi);
+    else speak(q.hanzi,'readZh',manual);
     return;
   }
   if(q.subject==='english'){
@@ -1375,7 +1417,7 @@ function read(manual=false){
   else if(type==='seq')words=`What comes next? ${seq.join(', ')}.`;
   else if(type==='blank')words=`${a} ${opWord} what equals ${c}?`;
   else words=`${a} ${opWord} ${b} equals what?`;
-  speak(words,'read',manual);
+  playClips(mathClips(q),'read',manual,words);
 }
 
 let game,pokeTimer,nextTimer;
