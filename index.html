@@ -129,8 +129,13 @@ main.result{padding-top:calc(var(--top) + 40px)}
 @keyframes popUp{0%{opacity:1;transform:translate(-50%,6px) scale(.75)}35%{opacity:1;transform:translate(-50%,-10px) scale(1.18)}100%{opacity:0;transform:translate(-50%,-28px) scale(1)}}
 .track.tug{background:#ff9a3c;display:flex}
 .track.tug div{background:linear-gradient(90deg,#4eb5ff,#2b84e8);transition:width .35s ease}
-.problem{flex:none;padding:14px 10px 18px;display:flex;flex-direction:column;gap:8px}
-.label{color:#996540;font-size:16px}
+.problem{flex:none;padding:12px 10px 16px;display:flex;flex-direction:column;gap:8px}
+.label{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;color:#996540;font-size:14px}
+.task-cue{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(180deg,#fff3c4,#ffe494);border:2px solid #ffcb57;border-radius:999px;padding:4px 12px;color:#7a3e10;font-size:clamp(14px,4vw,16.5px);font-weight:1000;box-shadow:0 2px 0 rgba(210,136,30,.22)}
+.step-pill{font-size:13px;font-weight:900;color:#9c6b45;background:#f7ecd5;border-radius:999px;padding:3px 9px}
+.step-pill.boss{background:#ffe0b2;color:#c94d0c}
+.count-tray{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:228px;min-width:66px;min-height:58px;padding:8px 12px;background:#fff7dc;border:2.5px dashed #f2b44b;border-radius:18px}
+.count-tray .icon{width:36px;height:36px}
 .formula{font:900 clamp(38px,11.7vw,54px)/1.2 Arial,sans-serif;min-height:calc(var(--h)*.116);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:.18em;letter-spacing:-1px}
 .formula i{display:inline-flex;align-items:center;justify-content:center;border-radius:15px;font-style:normal;background:#ffedaf;color:#dc6414;min-width:1.22em;border:2px dashed #ffae32}
 .formula.seq{font-size:clamp(23px,6.65vw,31px)}
@@ -165,7 +170,9 @@ main.result{padding-top:calc(var(--top) + 40px)}
 .helping .problem{padding:7px 8px 10px;gap:5px}
 .helping .formula{min-height:52px}
 .helping .answers{height:clamp(74px,10vh,96px)}
-.helping .label{display:none}
+.helping .label{display:flex}
+.helping .step-pill{display:none}
+.helping .task-cue{padding:2px 10px;font-size:13.5px}
 .helping .stage{min-height:58px}
 @media(max-height:780px){
  .helping .battle{gap:0 18px}
@@ -1197,46 +1204,73 @@ function unlockSound(){
       primed=true;
     }catch(e){}
   }
+  unlockTtsAudio();
   document.removeEventListener('touchstart',unlockSound,true);
   document.removeEventListener('click',unlockSound,true);
 }
 document.addEventListener('touchstart',unlockSound,{capture:true,passive:true});
 document.addEventListener('click',unlockSound,true);
 
+// 微信/手机端必响双引擎：在线优先复用单个 Audio 播国内高清 HTTPS 语音（有道→百度备线），离线回退本地 speechSynthesis。
+let ttsAudio=null,ttsUnlocked=false;
+const SILENT_WAV='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+function getTtsAudio(){
+  if(!ttsAudio&&typeof window.Audio==='function'){
+    ttsAudio=new window.Audio();
+    ttsAudio.preload='auto';
+    try{ttsAudio.playsInline=true}catch(e){}
+  }
+  return ttsAudio;
+}
+function unlockTtsAudio(){
+  if(ttsUnlocked)return;
+  try{
+    const el=getTtsAudio();
+    if(!el)return;
+    if(spoken){ttsUnlocked=true;return;}
+    el.muted=true;
+    el.src=SILENT_WAV;
+    const p=el.play();
+    if(p&&typeof p.then==='function'){
+      p.then(()=>{try{if(el.src===SILENT_WAV&&!spoken)el.pause();el.muted=false;ttsUnlocked=true}catch(e){}}).catch(()=>{try{el.muted=false}catch(e){}});
+    }else{
+      el.muted=false;ttsUnlocked=true;
+    }
+  }catch(e){}
+}
+function ttsUrls(words,isZh){
+  const q=encodeURIComponent(words);
+  return [
+    isZh?`https://dict.youdao.com/dictvoice?audio=${q}&le=zh`:`https://dict.youdao.com/dictvoice?audio=${q}&type=2`,
+    `https://fanyi.baidu.com/gettts?lan=${isZh?'zh':'en'}&text=${q}&spd=3&source=web`
+  ];
+}
 // 只保留一句话。旧语音的迟到回调不能影响当前语音。
 function silent(){
   const old=spoken;
   spoken=null;
   if(old)clearTimeout(old.timer);
+  try{
+    if(ttsAudio){
+      ttsAudio.onended=null;ttsAudio.onerror=null;
+      ttsAudio.pause();
+    }
+  }catch(e){}
   try{if(speech)speech.cancel()}catch(e){}
 }
 const delivery={
   read:[1.26,.82],readZh:[1.04,.86],poke:[1.4,.94],gentle:[1.25,.9],
   hit:[1.34,.94],dress:[1.38,.96],win:[1.4,.94]
 };
-function speak(words,mood,manual=false,retry=false){
-  if(!save.soundOn||document.hidden)return;
-  if((mood==='read'||mood==='readZh')&&!manual&&!save.voiceOn)return;
-  silent();
-  function failed(){if(manual)note('No voice yet. Try again!')}
+function speakLocal(words,mood,manual,retry,onFail){
   try{
-    if(!speech||!window.SpeechSynthesisUtterance)return failed();
+    if(!speech||!window.SpeechSynthesisUtterance)return onFail();
     const isZh=mood==='readZh';
     if(!(isZh?mandarin:english))cacheVoices();
     const chosen=isZh?mandarin:english;
-    if(!chosen){
-      if(retry||!(mood==='read'||mood==='readZh'))return failed();
-      // 部分手机在第一次触摸后才异步提供本地语音列表。
-      const pending={words,mood,manual,waiting:true};
-      spoken=pending;
-      pending.timer=setTimeout(()=>{
-        if(spoken===pending){spoken=null;failed()}
-      },1100);
-      return;
-    }
     const line=new window.SpeechSynthesisUtterance(words);
     const voice=delivery[mood]||delivery.poke;
-    line.voice=chosen;
+    if(chosen)line.voice=chosen;
     line.lang=isZh?'zh-CN':'en-US';
     line.pitch=voice[0];line.rate=voice[1];line.volume=1;
     const job={line,mood,timer:0};
@@ -1251,20 +1285,68 @@ function speak(words,mood,manual=false,retry=false){
       if(spoken!==job)return;
       done();
       if(event&&['canceled','interrupted'].includes(event.error))return;
-      if(!retry&&(mood==='read'||mood==='readZh')){
+      if(!retry&&(mood==='read'||mood==='readZh')&&chosen){
         cacheVoices(chosen);
         const other=isZh?mandarin:english;
-        if(other&&other!==chosen)return speak(words,mood,manual,true);
+        if(other&&other!==chosen)return speakLocal(words,mood,manual,true,onFail);
         cacheVoices();
       }
-      failed();
+      onFail();
     };
     job.timer=setTimeout(function(){
-      if(spoken===job){silent();failed()}
-    },Math.max(5200,words.length*320+1400));
+      if(spoken===job){silent();onFail()}
+    },Math.max(4200,words.length*280+1200));
     if(speech.paused&&speech.resume)speech.resume();
     speech.speak(line);
-  }catch(e){silent();failed()}
+  }catch(e){silent();onFail()}
+}
+function speak(words,mood,manual=false){
+  if(!save.soundOn||document.hidden)return;
+  if((mood==='read'||mood==='readZh')&&!manual&&!save.voiceOn)return;
+  silent();
+  function failed(){if(manual)note('No voice yet. Tap Read again!')}
+  const isZh=mood==='readZh';
+  const el=getTtsAudio();
+  const canOnline=el&&navigator.onLine!==false&&/^https?:$/i.test(location.protocol);
+  if(!canOnline){
+    speakLocal(words,mood,manual,false,failed);
+    return;
+  }
+  const urls=ttsUrls(words,isZh);
+  const job={mood,timer:0,idx:0};
+  spoken=job;
+  function done(){
+    if(spoken!==job)return;
+    clearTimeout(job.timer);
+    if(el){el.onended=null;el.onerror=null;}
+    spoken=null;
+  }
+  function tryUrl(idx){
+    if(spoken!==job)return;
+    if(idx>=urls.length){
+      done();
+      speakLocal(words,mood,manual,false,failed);
+      return;
+    }
+    job.idx=idx;
+    clearTimeout(job.timer);
+    job.timer=setTimeout(function(){
+      if(spoken===job)tryUrl(idx+1);
+    },5500);
+    try{
+      el.muted=false;
+      el.volume=1;
+      el.onended=done;
+      el.onerror=function(){if(spoken===job)tryUrl(idx+1)};
+      el.src=urls[idx];
+      try{el.playbackRate=isZh ? 0.92 : (mood==='read' ? 0.92 : 1)}catch(e){}
+      const p=el.play();
+      if(p&&typeof p.catch==='function'){
+        p.catch(function(){if(spoken===job)tryUrl(idx+1)});
+      }
+    }catch(e){tryUrl(idx+1)}
+  }
+  tryUrl(0);
 }
 function read(manual=false){
   if(!save.soundOn){if(manual)note('Turn on sound first!');return}
@@ -1276,20 +1358,20 @@ function read(manual=false){
   }
   if(q.subject==='english'){
     if(q.type==='enAbc'){
-      speak(q.toLower?'Find the matching small letter.':'Find the matching big letter.','read',manual);
+      speak(q.toLower?'Find the small letter!':'Find the big letter!','read',manual);
     }else if(q.type==='enWord'){
-      speak('What is this?','read',manual);
+      speak('What word is this?','read',manual);
     }else if(q.type==='enColor'){
-      speak('What color is this?','read',manual);
+      speak('What color is it?','read',manual);
     }else if(q.type==='enNum'){
-      speak('How many? Count them!','read',manual);
+      speak('How many?','read',manual);
     }
     return;
   }
   const {type,left,c,seq,a,op,b}=q;
   const opWord=op==='+'?'plus':'minus';
   let words='';
-  if(type==='cmp')words=`Compare ${left.replace('+','plus').replace('-','minus')} with ${c}. Which sign fits?`;
+  if(type==='cmp')words=`Compare ${left.replace('+','plus').replace('-','minus')} and ${c}.`;
   else if(type==='seq')words=`What comes next? ${seq.join(', ')}.`;
   else if(type==='blank')words=`${a} ${opWord} what equals ${c}?`;
   else words=`${a} ${opWord} ${b} equals what?`;
@@ -1449,42 +1531,47 @@ function renderPrompt(q){
     if(q.type==='pyInit'){
       return `<div class="prompt-stage"><span class="prompt-pic">${q.emoji}</span><span class="prompt-char" lang="zh-CN">${q.hanzi}</span><span class="prompt-sub"><i>?</i> + ${finalParts(q.fin)}</span></div>`;
     }
-    return `<div class="prompt-stage"><span class="prompt-pic">${q.emoji}</span><span class="prompt-char" lang="zh-CN">${q.hanzi}</span><span class="prompt-sub">= <i>?</i></span></div>`;
+    return `<div class="prompt-stage"><span class="prompt-pic">${q.emoji}</span><span class="prompt-char" lang="zh-CN">${q.hanzi}</span><span class="prompt-sub">→ <i>?</i></span></div>`;
   }
   if(q.subject==='english'){
     if(q.type==='enAbc'){
       return `<div class="prompt-stage"><span class="prompt-abc">${q.prompt}</span><span class="prompt-sub">→ <i>?</i></span></div>`;
     }
     if(q.type==='enWord'){
-      return `<div class="prompt-stage"><span class="prompt-pic">${q.emoji}</span><span class="prompt-sub">= <i>?</i></span></div>`;
+      return `<div class="prompt-stage"><span class="prompt-pic">${q.emoji}</span><span class="prompt-sub">→ <i>?</i></span></div>`;
     }
     if(q.type==='enColor'){
       const border=q.colorName==='white'?'border-color:#d8cbb0;':'';
-      return `<div class="prompt-stage"><span class="swatch" style="background:${q.hex};${border}"></span><span class="prompt-sub">= <i>?</i></span></div>`;
+      return `<div class="prompt-stage"><span class="swatch" style="background:${q.hex};${border}"></span><span class="prompt-sub">→ <i>?</i></span></div>`;
     }
-    return `<div class="prompt-stage"><div class="count-pic">${range(q.count).map(()=>icon(q.pic)).join('')}</div><span class="prompt-sub">= <i>?</i></span></div>`;
+    return `<div class="prompt-stage"><div class="count-tray" aria-label="${q.count} items">${range(q.count).map(()=>icon(q.pic)).join('')}</div><span class="prompt-sub">→ <i>?</i></span></div>`;
   }
   const text=q.display.replace(/-/g,'−').replace(/\( \? \)|○|\?/,m=>m.length>1?'(<i>?</i>)':'<i>?</i>');
   return text.split(' ').map(t=>`<span>${t}</span>`).join('');
 }
+function taskCue(q){
+  if(q.type==='pyTone')return '🎵 Pick the tone! (ā á ǎ à)';
+  if(q.type==='pyInit')return '🗣️ First sound? (b p m)';
+  if(q.type==='pyRead')return '📖 Pick the Pinyin!';
+  if(q.type==='enAbc')return q.toLower?'🔤 Find small letter! (A → a)':'🔤 Find BIG letter! (a → A)';
+  if(q.type==='enWord')return '👀 What word is this?';
+  if(q.type==='enColor')return '🎨 What color is it?';
+  if(q.type==='enNum')return '🔢 Count! How many?';
+  if(q.type==='seq')return '🐸 What comes next?';
+  if(q.type==='cmp')return '⚖️ Bigger, Same or Less?';
+  if(q.type==='blank')return '🧩 Fill the missing number!';
+  return q.op==='-'?'➖ Take away!':'➕ Add them up!';
+}
 function questionLine(q){
-  if(q.type==='pyTone')return 'Pick the tone!';
-  if(q.type==='pyInit')return 'First sound?';
-  if(q.type==='pyRead')return 'Read Pinyin!';
-  if(q.type==='enAbc')return q.toLower?'Small letter?':'Big letter?';
-  if(q.type==='enWord')return 'What is it?';
-  if(q.type==='enColor')return 'What color?';
-  if(q.type==='enNum')return 'How many?';
-  if(q.type==='seq')return 'What is next?';
-  if(q.type==='cmp')return 'Which sign?';
-  return 'Find the number!';
+  if(q.boss)return 'Boss fight!';
+  return 'Ready! Go!';
 }
 function showQuestion(){
   const q=current(), {mode,heroHp,enemyHp}=game;
   clearFx();silent();
   Object.assign(game,{help:false,miss:false,locked:false});
   const isWordOpt=q.subject!=='math'&&q.type!=='enAbc';
-  const modeLabel=mode==='review'?'Try Again':q.boss?'Boss · 2 Treats!':modes[mode][0];
+  const stepText=mode==='review'?`Fix ${game.i+1}/${game.list.length}`:q.boss?`👑 Boss · ${game.i+1}/${game.list.length}`:`${game.i+1}/${game.list.length}`;
   const pct=Math.round(100*heroHp/Math.max(1,heroHp+enemyHp));
   app.className='quiz';
   app.innerHTML=`<div class="hud">
@@ -1492,7 +1579,7 @@ function showQuestion(){
     <div class="progress"><span id="hudBattle">🦸 ${heroHp}  ⚔️  🦖 ${enemyHp}</span><div class="track tug"><div id="tugBar" style="width:${pct}%"></div></div></div>${audioKeys()}</div>
     <div class="stage">${renderBattleHTML()}</div>
     <section class="problem panel">
-      <div class="label">${modeLabel} · ${game.i+1}/${game.list.length}</div>
+      <div class="label"><span class="task-cue">${taskCue(q)}</span><span class="step-pill ${q.boss?'boss':''}">${stepText}</span></div>
       <div class="formula ${q.type}">${renderPrompt(q)}</div>
       <div class="tools">
         <button class="jelly blue" data-do="read">${icon('sound')}Read</button>
