@@ -136,6 +136,25 @@ main.result{padding-top:calc(var(--top) + 40px)}
 .step-pill.boss{background:#ffe0b2;color:#c94d0c}
 .count-tray{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:228px;min-width:66px;min-height:58px;padding:8px 12px;background:#fff7dc;border:2.5px dashed #f2b44b;border-radius:18px}
 .count-tray .icon{width:36px;height:36px}
+body.en-only .zh-sub{display:none!important}
+.zh-sub{display:block;font-size:12px;font-weight:800;color:#8e5e39;line-height:1.15;margin-top:1px}
+.zh-inline{font-size:12px;font-weight:800;color:#8e5e39;margin-left:4px;opacity:.9}
+.task-wrap{display:flex;flex-direction:column;align-items:center;gap:2px}
+.mode-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.12;min-width:0}
+.mode-text .zh-sub{font-size:12px;color:#7a4d2c;opacity:.88;margin-top:2px}
+.tab-text{display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.tab-text .zh-sub{font-size:10.5px;margin-top:1px}
+.foot button .btn-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.foot button .zh-sub{font-size:11px;margin-top:1px}
+.tools button .btn-text{display:flex;flex-direction:column;align-items:center;line-height:1.08}
+.tools button .zh-sub{font-size:11px;color:#5a371f;margin-top:1px}
+.lang-key{font-size:15px;font-weight:1000;width:46px;min-height:46px;height:46px}
+.listen-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 22px;border-radius:999px;font-size:20px;font-weight:1000;color:#1d599e;min-height:58px}
+.listen-btn .icon{width:30px;height:30px}
+.answer.pic-opt{padding:4px 4px;gap:2px}
+.answer.pic-opt .opt-em{font-size:clamp(30px,8.5vw,40px);line-height:1}
+.answer.pic-opt .opt-w{font-size:clamp(14px,3.9vw,17px);font-weight:900;line-height:1.1}
+.help-say{margin-top:6px;padding:6px 14px;min-height:40px;font-size:14px;border-radius:999px;gap:5px}
 .formula{font:900 clamp(38px,11.7vw,54px)/1.2 Arial,sans-serif;min-height:calc(var(--h)*.116);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:.18em;letter-spacing:-1px}
 .formula i{display:inline-flex;align-items:center;justify-content:center;border-radius:15px;font-style:normal;background:#ffedaf;color:#dc6414;min-width:1.22em;border:2px dashed #ffae32}
 .formula.seq{font-size:clamp(23px,6.65vw,31px)}
@@ -658,27 +677,28 @@ function dragon(mood='idle',acc=save.equippedAcc){
 }
 
 const subjects=[
-  ['math','Math','🔢','#ffe36a','#ffb42d','#e88224'],
-  ['pinyin','Pinyin','🐼','#b3ffcc','#67e8ae','#40bc91'],
-  ['english','English','🍎','#b6f5ff','#73d7ff','#47a9e5']
+  ['math','Math','🔢','#ffe36a','#ffb42d','#e88224','数学'],
+  ['pinyin','Pinyin','🐼','#b3ffcc','#67e8ae','#40bc91','拼音'],
+  ['english','English','🍎','#b6f5ff','#73d7ff','#47a9e5','英语']
 ];
 const modes={
   // Math（5 关）
-  add10:['+ or − to 10','berry','#ffd8de','#fc7184','math'],
-  add20:['+ or − to 20','leg','#ffe4a3','#ff9d3e','math'],
-  compare:['Compare','scale','#baf4d7','#3cc694','math'],
-  puzzle:['Find the Gap','puzzle','#e4d6ff','#a081ec','math'],
-  mix:['Math Mix','rainbow','#bdeaff','#49abf4','math'],
+  add10:['+ or − to 10','berry','#ffd8de','#fc7184','math','10以内加减'],
+  add20:['+ or − to 20','leg','#ffe4a3','#ff9d3e','math','20以内进退位'],
+  compare:['Compare','scale','#baf4d7','#3cc694','math','比大小'],
+  puzzle:['Find the Gap','puzzle','#e4d6ff','#a081ec','math','填空找规律'],
+  mix:['Math Mix','rainbow','#bdeaff','#49abf4','math','数学综合关'],
   // Pinyin（4 关）
-  pyTone:['Tones (ā á ǎ à)','orange','#ffd8de','#fc7184','pinyin'],
-  pyInit:['First Sound','puzzle','#ffe4a3','#ff9d3e','pinyin'],
-  pyRead:['Read Pinyin','book','#baf4d7','#3cc694','pinyin'],
-  pyMix:['Pinyin Mix','rainbow','#bdeaff','#49abf4','pinyin'],
-  // English（4 关）
-  enAbc:['ABC Match','book','#ffd8de','#fc7184','english'],
-  enWord:['Words','berry','#ffe4a3','#ff9d3e','english'],
-  enColNum:['Colors & 1–10','cake','#e4d6ff','#a081ec','english'],
-  enMix:['English Mix','rainbow','#bdeaff','#49abf4','english']
+  pyTone:['Tones (ā á ǎ à)','orange','#ffd8de','#fc7184','pinyin','四声调'],
+  pyInit:['First Sound','puzzle','#ffe4a3','#ff9d3e','pinyin','找声母'],
+  pyRead:['Read Pinyin','book','#baf4d7','#3cc694','pinyin','看图选拼音'],
+  pyMix:['Pinyin Mix','rainbow','#bdeaff','#49abf4','pinyin','拼音综合关'],
+  // English（5 关，零基础首选 Listen & Pick）
+  enListen:['Listen & Pick','orange','#ffd8de','#fc7184','english','听音选图 · 入门'],
+  enAbc:['ABC Match','book','#ffe4a3','#ff9d3e','english','大小写配对'],
+  enWord:['Words','berry','#baf4d7','#3cc694','english','看图选单词'],
+  enColNum:['Colors & 1–10','cake','#e4d6ff','#a081ec','english','颜色和数字'],
+  enMix:['English Mix','rainbow','#bdeaff','#49abf4','english','英语综合关']
 };
 const $=s=>document.querySelector(s);
 const app=$('#app'), overlay=$('#overlay');
@@ -908,6 +928,16 @@ function options(q){
   const near=range(limit+1).filter(i=>i!==q.answer&&Math.abs(i-q.answer)<=4);
   return shuffle([q.answer,...shuffle(near).slice(0,2)]);
 }
+function makeEnListen(entry){
+  const q=makeEnWord(entry);
+  q.type='enListen';
+  q.display=`🔊 "${q.word}" = ?`;
+  return q;
+}
+function wordEmoji(word){
+  const found=EN_WORDS.find(e=>e[0]===word);
+  return found?found[1]:'⭐';
+}
 function round(mode){
   let list;
   if(plans[mode]){
@@ -931,14 +961,16 @@ function round(mode){
     const bank=mode==='pyInit'?PINYIN_BANK.filter(e=>e[2]&&e[3]):PINYIN_BANK;
     list=shuffle(bank).slice(0,12).map({pyTone:makePyTone,pyInit:makePyInit,pyRead:makePyRead}[mode]);
   }else{
+    const listens=n=>shuffle(EN_WORDS).slice(0,n).map(makeEnListen);
     const letters=n=>shuffle(range(26)).slice(0,n).map((c,i)=>makeEnAbc(c,i%2===0));
     const words=n=>shuffle(EN_WORDS).slice(0,n).map(makeEnWord);
     const colors=n=>shuffle(EN_COLORS).slice(0,n).map(makeEnColor);
     const nums=n=>shuffle(range(10)).slice(0,n).map(i=>makeEnNum(i+1));
-    if(mode==='enAbc')list=letters(12);
+    if(mode==='enListen')list=listens(12);
+    else if(mode==='enAbc')list=letters(12);
     else if(mode==='enWord')list=words(12);
     else if(mode==='enColNum')list=shuffle(colors(6).concat(nums(6)));
-    else list=shuffle(letters(3).concat(words(4),colors(3),nums(2)));
+    else list=shuffle(listens(3).concat(letters(2),words(3),colors(2),nums(2)));
   }
   list[11].boss=true;
   return list;
@@ -957,6 +989,7 @@ function restore(item){
   if(item.subject==='english'){
     const word=EN_WORDS.find(e=>e[0]===item.word);
     const color=EN_COLORS.find(e=>e[0]===item.colorName);
+    if(item.type==='enListen'&&word)return makeEnListen(word);
     if(item.type==='enWord'&&word)return makeEnWord(word);
     if(item.type==='enColor'&&color)return makeEnColor(color);
     if(item.type==='enNum'&&Number.isInteger(item.count)&&item.count>=1&&item.count<=10)return makeEnNum(item.count);
@@ -973,7 +1006,7 @@ function restore(item){
 }
 const storageKey='nailong_grade1_math_v1';
 const today=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
-let save={coins:5,starsByMode:{},unlockedAcc:['none'],equippedAcc:'none',totalSolved:0,todaySolved:0,soundOn:true,voiceOn:true,subject:'math',mistakes:[]};
+let save={coins:5,starsByMode:{},unlockedAcc:['none'],equippedAcc:'none',totalSolved:0,todaySolved:0,soundOn:true,voiceOn:true,bilingual:true,subject:'math',mistakes:[]};
 try{
   const data=JSON.parse(localStorage.getItem(storageKey));
   if(data&&typeof data==='object'){
@@ -987,7 +1020,7 @@ try{
     for(const key of ['coins','todaySolved','totalSolved']){
       if(Number.isSafeInteger(data[key])&&data[key]>=0)save[key]=data[key];
     }
-    for(const key of ['soundOn','voiceOn']){
+    for(const key of ['soundOn','voiceOn','bilingual']){
       if(typeof data[key]==='boolean')save[key]=data[key];
     }
     for(const key of Object.keys(modes)){
@@ -1399,7 +1432,9 @@ function read(manual=false){
     return;
   }
   if(q.subject==='english'){
-    if(q.type==='enAbc'){
+    if(q.type==='enListen'){
+      playClips(['w_'+q.word],'read',manual,q.word);
+    }else if(q.type==='enAbc'){
       speak(q.toLower?'Find the small letter!':'Find the big letter!','read',manual);
     }else if(q.type==='enWord'){
       speak('What word is this?','read',manual);
@@ -1447,8 +1482,13 @@ function resetScene(){
   clearFx();hush();
 }
 const coins=()=>`<span class="coins" aria-label="Treats ${save.coins}">${icon('leg')}${save.coins}</span>`;
+function applyLang(){
+  document.body.classList.toggle('en-only',!save.bilingual);
+}
+applyLang();
 function audioKeys(){
-  return ['sound','voice'].map((name,i)=>`<button data-do="${name}" aria-pressed="${save[name+'On']}" aria-label="${i?'Auto Read':'Sound'}" class="round jelly ${save[name+'On']?'':'off'}">${icon(name)}</button>`).join('');
+  const langBtn=`<button data-do="lang" aria-pressed="${save.bilingual}" aria-label="Toggle Chinese hints" class="round jelly lang-key ${save.bilingual?'':'off'}">${save.bilingual?'中':'EN'}</button>`;
+  return langBtn+['sound','voice'].map((name,i)=>`<button data-do="${name}" aria-pressed="${save[name+'On']}" aria-label="${i?'Auto Read':'Sound'}" class="round jelly ${save[name+'On']?'':'off'}">${icon(name)}</button>`).join('');
 }
 function logo(){
   // 糖霜描边彩色英文艺术字 Logo：Nailong Fun!
@@ -1498,9 +1538,9 @@ function home(){
       </svg>
       <button class="playmate" data-do="poke" aria-label="Play with Nailong">${dragon()}</button>
     </div>
-    <div class="tabs" role="tablist" aria-label="Subjects">${subjects.map(([id,name,em,a,b,d])=>`<button class="tab ${sub===id?'on':''}" role="tab" aria-selected="${sub===id}" data-do="tab" data-id="${id}" style="--a:${a};--b:${b};--d:${d}"><span class="em">${em}</span>${name}</button>`).join('')}</div>
-    <div class="levels ${modeList.length===4?'four':''}">${modeList.map(([id,[label,img,tint,edge]])=>`<button class="mode" data-do="start" data-id="${id}" style="--t:${tint};--edge:${edge}"><span class="emblem">${icon(img)}</span>${label}${stars(save.starsByMode[id]||0)}<span class="go center"></span></button>`).join('')}</div>
-    <div class="foot"><button class="jelly" data-do="shop">${icon('shirt')}Shop</button><button class="jelly" data-do="report">${icon('book')}Score${save.mistakes.length?`<span class="dot">${save.mistakes.length}</span>`:''}</button></div>`;
+    <div class="tabs" role="tablist" aria-label="Subjects">${subjects.map(([id,name,em,a,b,d,zh])=>`<button class="tab ${sub===id?'on':''}" role="tab" aria-selected="${sub===id}" data-do="tab" data-id="${id}" style="--a:${a};--b:${b};--d:${d}"><span class="em">${em}</span><span class="tab-text"><span>${name}</span><span class="zh-sub">${zh}</span></span></button>`).join('')}</div>
+    <div class="levels ${modeList.length===4?'four':''}">${modeList.map(([id,[label,img,tint,edge,,zh]])=>`<button class="mode" data-do="start" data-id="${id}" style="--t:${tint};--edge:${edge}"><span class="emblem">${icon(img)}</span><span class="mode-text"><span>${label}</span><span class="zh-sub">${zh}</span></span>${stars(save.starsByMode[id]||0)}<span class="go center"></span></button>`).join('')}</div>
+    <div class="foot"><button class="jelly" data-do="shop">${icon('shirt')}<span class="btn-text"><span>Shop</span><span class="zh-sub">衣橱</span></span></button><button class="jelly" data-do="report">${icon('book')}<span class="btn-text"><span>Score</span><span class="zh-sub">成绩</span></span>${save.mistakes.length?`<span class="dot">${save.mistakes.length}</span>`:''}</button></div>`;
 }
 function heroUnitSVG(){
   return `<svg viewBox="2 3 44 49" stroke-linejoin="round" aria-hidden="true">
@@ -1576,6 +1616,9 @@ function renderPrompt(q){
     return `<div class="prompt-stage"><span class="prompt-pic">${q.emoji}</span><span class="prompt-char" lang="zh-CN">${q.hanzi}</span><span class="prompt-sub">→ <i>?</i></span></div>`;
   }
   if(q.subject==='english'){
+    if(q.type==='enListen'){
+      return `<div class="prompt-stage"><button type="button" class="jelly blue listen-btn" data-do="read">${icon('sound')}<span>Listen!</span></button></div>`;
+    }
     if(q.type==='enAbc'){
       return `<div class="prompt-stage"><span class="prompt-abc">${q.prompt}</span><span class="prompt-sub">→ <i>?</i></span></div>`;
     }
@@ -1592,17 +1635,18 @@ function renderPrompt(q){
   return text.split(' ').map(t=>`<span>${t}</span>`).join('');
 }
 function taskCue(q){
-  if(q.type==='pyTone')return '🎵 Pick the tone! (ā á ǎ à)';
-  if(q.type==='pyInit')return '🗣️ First sound? (b p m)';
-  if(q.type==='pyRead')return '📖 Pick the Pinyin!';
-  if(q.type==='enAbc')return q.toLower?'🔤 Find small letter! (A → a)':'🔤 Find BIG letter! (a → A)';
-  if(q.type==='enWord')return '👀 What word is this?';
-  if(q.type==='enColor')return '🎨 What color is it?';
-  if(q.type==='enNum')return '🔢 Count! How many?';
-  if(q.type==='seq')return '🐸 What comes next?';
-  if(q.type==='cmp')return '⚖️ Bigger, Same or Less?';
-  if(q.type==='blank')return '🧩 Fill the missing number!';
-  return q.op==='-'?'➖ Take away!':'➕ Add them up!';
+  if(q.type==='pyTone')return ['🎵 Pick the tone! (ā á ǎ à)','选出正确的声调'];
+  if(q.type==='pyInit')return ['🗣️ First sound? (b p m)','找出开头的声母'];
+  if(q.type==='pyRead')return ['📖 Pick the Pinyin!','选出正确的拼音'];
+  if(q.type==='enListen')return ['👂 Listen & Pick!','听声音，选出对应图片'];
+  if(q.type==='enAbc')return q.toLower?['🔤 Find small letter! (A → a)','找出对应的小写字母']:['🔤 Find BIG letter! (a → A)','找出对应的大写字母'];
+  if(q.type==='enWord')return ['👀 What word is this?','看图选出英文单词'];
+  if(q.type==='enColor')return ['🎨 What color is it?','这是什么颜色？'];
+  if(q.type==='enNum')return ['🔢 Count! How many?','数一数有几个？'];
+  if(q.type==='seq')return ['🐸 What comes next?','找规律，下一个是谁？'];
+  if(q.type==='cmp')return ['⚖️ Bigger, Same or Less?','比大小：大于 / 等于 / 小于'];
+  if(q.type==='blank')return ['🧩 Fill the missing number!','括号里应该填几？'];
+  return q.op==='-'?['➖ Take away!','算一算减法']:['➕ Add them up!','算一算加法'];
 }
 function questionLine(q){
   if(q.boss)return 'Boss fight!';
@@ -1612,24 +1656,32 @@ function showQuestion(){
   const q=current(), {mode,heroHp,enemyHp}=game;
   clearFx();silent();
   Object.assign(game,{help:false,miss:false,locked:false});
-  const isWordOpt=q.subject!=='math'&&q.type!=='enAbc';
+  const isPicOpt=q.type==='enListen';
+  const isWordOpt=q.subject!=='math'&&q.type!=='enAbc'&&!isPicOpt;
+  const [enCue,zhCue]=taskCue(q);
   const stepText=mode==='review'?`Fix ${game.i+1}/${game.list.length}`:q.boss?`👑 Boss · ${game.i+1}/${game.list.length}`:`${game.i+1}/${game.list.length}`;
   const pct=Math.round(100*heroHp/Math.max(1,heroHp+enemyHp));
+  const cmpZh=['大于','等于','小于'];
   app.className='quiz';
   app.innerHTML=`<div class="hud">
     <button class="round jelly" data-do="leave" aria-label="Back to Home">${icon('back')}</button>
     <div class="progress"><span id="hudBattle">🦸 ${heroHp}  ⚔️  🦖 ${enemyHp}</span><div class="track tug"><div id="tugBar" style="width:${pct}%"></div></div></div>${audioKeys()}</div>
     <div class="stage">${renderBattleHTML()}</div>
     <section class="problem panel">
-      <div class="label"><span class="task-cue">${taskCue(q)}</span><span class="step-pill ${q.boss?'boss':''}">${stepText}</span></div>
+      <div class="label"><div class="task-wrap"><span class="task-cue">${enCue}</span><span class="zh-sub">${zhCue}</span></div><span class="step-pill ${q.boss?'boss':''}">${stepText}</span></div>
       <div class="formula ${q.type}">${renderPrompt(q)}</div>
       <div class="tools">
-        <button class="jelly blue" data-do="read">${icon('sound')}Read</button>
-        <button class="jelly orange" data-do="hint" aria-controls="help" aria-expanded="false">${icon('bulb')}<span>Help</span></button>
+        <button class="jelly blue" data-do="read">${icon('sound')}<span class="btn-text"><span>Read</span><span class="zh-sub">读题</span></span></button>
+        <button class="jelly orange" data-do="hint" aria-controls="help" aria-expanded="false">${icon('bulb')}<span class="btn-text"><span class="hint-en">Help</span><span class="zh-sub">帮帮我</span></span></button>
       </div>
       <div class="aid" id="help" hidden></div>
     </section>
-    <div class="answers" role="group" aria-label="Pick one">${q.options.map((v,j)=>`<button class="answer jelly ${isWordOpt?'word ':''}${['pink','orange','mint'][j]}" data-do="answer" data-id="${j}">${v==='<'?'&lt;':v}${q.type==='cmp'?`<small>${['Bigger','Same','Less'][j]}</small>`:''}</button>`).join('')}</div>`;
+    <div class="answers" role="group" aria-label="Pick one">${q.options.map((v,j)=>{
+      if(isPicOpt){
+        return `<button class="answer jelly pic-opt ${['pink','orange','mint'][j]}" data-do="answer" data-id="${j}"><span class="opt-em">${wordEmoji(v)}</span><span class="opt-w">${v}</span></button>`;
+      }
+      return `<button class="answer jelly ${isWordOpt?'word ':''}${['pink','orange','mint'][j]}" data-do="answer" data-id="${j}">${v==='<'?'&lt;':v}${q.type==='cmp'?`<small>${['Bigger','Same','Less'][j]}<span class="zh-sub">${cmpZh[j]}</span></small>`:''}</button>`;
+    }).join('')}</div>`;
   read();
 }
 function setActor(mood,line){
@@ -1735,16 +1787,19 @@ function aid(q){
       :'Tap <b>Read</b>. Listen to the whole sound.<br>Which way does the tone go?';
   }
   if(q.subject==='english'){
+    if(q.type==='enListen'){
+      return `<b>Starts with ${q.word[0].toUpperCase()}</b> · ${q.word.length} letters<span class="zh-sub">首字母 ${q.word[0].toUpperCase()} · 共 ${q.word.length} 个字母，点蓝按钮再听一遍！</span>`;
+    }
     if(q.type==='enAbc'){
-      return `<b>Big and small</b><br>${q.code<2?'C → c &nbsp; D → d':'A → a &nbsp; B → b'}<br>Find the same letter.`;
+      return `<b>Big and small</b><br>${q.code<2?'C → c &nbsp; D → d':'A → a &nbsp; B → b'}<span class="zh-sub">找出同一个字母的大小写</span>`;
     }
     if(q.type==='enWord'){
-      return '<b>Say the name.</b><br>Listen for the first sound.<br>Look at the first letter.';
+      return `<b>Starts with ${q.word[0].toUpperCase()}</b><span class="zh-sub">首字母是 ${q.word[0].toUpperCase()}，点下面听读音猜猜看！</span><button type="button" class="jelly blue help-say" data-do="sayword">${icon('sound')}Hear Word <span class="zh-inline">听单词</span></button>`;
     }
     if(q.type==='enColor'){
-      return `<b>Look at this! ${q.clue}</b><br>Which color matches the dot?`;
+      return `<b>Look at this! ${q.clue}</b><span class="zh-sub">和它同色，点下面听颜色读音！</span><button type="button" class="jelly blue help-say" data-do="sayword">${icon('sound')}Hear Color <span class="zh-inline">听颜色</span></button>`;
     }
-    return `<b>Tap each one to count!</b><div class="frame">${range(q.count).map(()=>cell(icon(q.pic))).join('')}</div>`;
+    return `<b>Tap each one to count!</b><span class="zh-sub">点一点每个图标数一数</span><div class="frame">${range(q.count).map(()=>cell(icon(q.pic))).join('')}</div>`;
   }
   const {a,b,c,type,seq,op,answer}=q;
   const add=op==='+';
@@ -1776,7 +1831,9 @@ function hint(){
   const btn=$('[data-do="hint"]');
   btn.classList.remove('glow');
   btn.setAttribute('aria-expanded',game.help);
-  btn.querySelector('span').textContent=game.help?'Hide':'Help';
+  const enSpan=btn.querySelector('.hint-en'),zhSpan=btn.querySelector('.zh-sub');
+  if(enSpan)enSpan.textContent=game.help?'Hide':'Help';
+  if(zhSpan)zhSpan.textContent=game.help?'收起来':'帮帮我';
   $('.aid').hidden=!game.help;
   $('.aid').innerHTML=game.help?aid(current()):'';
   app.classList.toggle('helping',game.help);
@@ -1893,10 +1950,23 @@ function answer(btn,index){
     }
     btn.classList.add('right');
     const slot=$('.formula i');
-    if(slot&&q.subject==='math'){slot.textContent=q.answer;slot.classList.add('solved')}
+    if(slot){slot.textContent=q.answer;slot.classList.add('solved')}
     hintBtn.classList.remove('glow');
     heroAttackFx(btn,bonus);
-    speak(bonus?'Super hit!':pick(['Nice hit!','Well done!','Great job!']),'hit');
+    // 英语和拼音答对后立刻真童声读出该词/该字，边玩边磨耳朵记牢！
+    if(q.type==='enWord'||q.type==='enListen'){
+      playClips(['w_'+q.word],'hit',false,q.word);
+    }else if(q.type==='enColor'){
+      playClips(['c_'+q.colorName],'hit',false,q.colorName);
+    }else if(q.type==='enNum'){
+      playClips(['num_'+q.count],'hit',false,EN_NUMS[q.count]);
+    }else if(q.subject==='pinyin'){
+      const pyIdx=PINYIN_BANK.findIndex(e=>e[0]===q.hanzi);
+      if(pyIdx>=0)playClips(['py_'+pyIdx],'hit',false,q.hanzi);
+      else speak(bonus?'Super hit!':'Great job!','hit');
+    }else{
+      speak(bonus?'Super hit!':pick(['Nice hit!','Well done!','Great job!']),'hit');
+    }
   }catch(e){}
 }
 function finish(won=true){
@@ -2027,6 +2097,20 @@ document.addEventListener('click',event=>{
   switch(action){
     case 'tab':
       if(id&&id!==save.subject){save.subject=id;persist();home();}
+      break;
+    case 'lang':
+      save.bilingual=!save.bilingual;persist();applyLang();
+      btn.textContent=save.bilingual?'中':'EN';
+      btn.classList.toggle('off',!save.bilingual);
+      btn.setAttribute('aria-pressed',save.bilingual);
+      note(save.bilingual?'Bilingual · 双语提示开':'English Only · 纯英文模式');
+      break;
+    case 'sayword':
+      if(game&&current()){
+        const cq=current();
+        if(cq.type==='enWord'||cq.type==='enListen')playClips(['w_'+cq.word],'read',true,cq.word);
+        else if(cq.type==='enColor')playClips(['c_'+cq.colorName],'read',true,cq.colorName);
+      }
       break;
     case 'sound':case 'voice':toggle(action);break;
     case 'poke':poke();break;
